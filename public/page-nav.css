@@ -1,0 +1,14 @@
+.siteNav{position:sticky;top:0;z-index:10;background:#fffffff2;backdrop-filter:blur(12px);height:62px;display:grid;align-items:center;grid-template-columns:repeat(3,1fr) max(25%,250px);gap:0;padding:0 max(18px,2.6vw);font:14px dm,Arial,sans-serif;letter-spacing:-.035em;color:#101010}
+#home>.siteNav{position:fixed;inset:0 0 auto}
+.siteNav b{font-weight:400}
+.siteNav svg{display:block;width:29px;transition:rotate .5s}
+.siteNav a:hover svg{transform:none;rotate:180deg}
+.siteNav nav{display:flex;align-items:center;justify-content:flex-end;gap:1.7em}
+.siteNav nav a{display:flex;align-items:center;min-height:44px}
+.siteNav a:hover,.siteNav nav a[aria-current]{text-decoration:underline;text-underline-offset:5px}
+.siteNav nav a[aria-current]{color:#2456ed;text-decoration-thickness:2px}
+@media(max-width:700px){
+.siteNav{display:flex;justify-content:space-between;padding-inline:clamp(10px,4vw,18px)}
+.siteNav b,.siteNav>a:nth-child(2){display:none}
+.siteNav nav{gap:clamp(10px,4vw,22px);font-size:clamp(12px,3.6vw,14px)}
+}

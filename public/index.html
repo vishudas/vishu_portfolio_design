@@ -1,0 +1,351 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Vishu Das — UI/UX Designer</title>
+<script>(function(){var r=document.documentElement;if(window.self!==window.top||matchMedia('(prefers-reduced-motion: reduce)').matches){r.dataset.entryState='skipped';return}try{var n=performance.getEntriesByType('navigation')[0];if(sessionStorage.getItem('vishu-entry-seen-v1')&&(!n||n.type!=='reload')){r.dataset.entryState='skipped';return}}catch(e){}r.classList.add('folio-loading');r.dataset.entryState='loading';setTimeout(function(){if(r.classList.contains('folio-loading')){r.classList.remove('folio-loading','folio-loader-ready');document.getElementById('folio-entry-loader')?.remove();r.dataset.entryState='complete'}},5000)})()</script><link rel="stylesheet" href="/entry-loader.css"><script defer src="/entry-loader.js"></script>
+
+<style>
+@font-face{font-family:dm;src:url(dm.ttf)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:68px}body{margin:0;--g:max(12px,1vw);padding:0 var(--g);font:16px/1.2 dm,Arial,sans-serif;color:#151515;letter-spacing:-.04em}a,button{color:inherit;text-decoration:none;font:inherit;letter-spacing:inherit;cursor:pointer;border:none;background:none;padding:0;text-align:left}a:hover,nav button:hover{text-decoration:underline;text-underline-offset:3px}h1,h2,h3,p{margin:0;font-weight:400}header{position:fixed;top:0;left:0;right:0;padding:11px var(--g);background:white;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;gap:var(--g);z-index:10}header,.line,figcaption{font-size:14px}header svg{width:28px;display:block;transition:.5s}header a:hover svg{transform:rotate(180deg)}header a{width:fit-content}header span{grid-area:1/2;transition:.55s}header span:first-of-type{opacity:0;transform:translateY(-16px)}.down span:first-of-type{opacity:1;transform:none}.down span:last-of-type{transform:translateX(calc(100% + var(--g)))}nav{grid-column:4;display:flex;justify-content:end;gap:16px}
+h1{height:41.25vw;display:grid;place-items:center}h1 svg{width:49vw;color:black;animation:rise .9s cubic-bezier(.22,1,.3,1) both}svg{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.94)}}
+
+.tile{display:grid;place-items:center;overflow:hidden;position:relative;border-radius:7px;background:#f3f2f0;isolation:isolate}
+
+.coin{width:70%;animation:float 5s ease-in-out infinite;filter:saturate(1.45) drop-shadow(3px 22px 15px #752b001a)}.cloud{width:65%;animation:float 4s -2s ease-in-out infinite}.tile img{display:block}
+@keyframes float{0%,100%{transform:translateY(3%) rotate(-48deg)}50%{transform:translateY(-4%) rotate(-28deg)}}
+.flower{width:65%;animation:spin 16s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.phone{width:49%;border:5px solid #111;border-radius:15% / 7.5%;box-shadow:0 0 0 2px #999,8px 14px 35px #0004;transform:translateY(18%) rotate(12deg)}
+.intro{margin:10vw auto;font-size:clamp(30px,4.35vw,98px);line-height:1.04;letter-spacing:-.065em}.intro small{display:inline-block;width:25%;font-size:16px;letter-spacing:-.04em;vertical-align:top;padding-top:.5em}
+.strip,.loop{display:flex;overflow:hidden}.track{flex:none;display:flex;animation:slide 26s linear infinite;align-items:center}.strip .tile{width:27vw;aspect-ratio:1;margin-right:var(--g)}@keyframes slide{to{transform:translateX(-50%)}}
+section{margin-top:9vw}.line{display:grid;grid-template-columns:1fr auto 1fr;align-items:start}.line:after{content:'';background:currentColor;border-radius:50%;width:1vw;height:1vw;grid-area:1/2}.line span{text-align:right;grid-column:3}h2,.loop,h3{font-size:6.8vw;letter-spacing:-.075em;line-height:.93}.loop{color:#e6e6e6;margin:0 calc(-1 * var(--g)) 4vw;white-space:pre}.work{display:grid;grid-template-columns:1fr 0.49fr;gap:var(--g);margin-bottom:4vw}.work.rev{grid-template-columns:.49fr 1fr}.work button{display:block}.work .tile{height:36vw}.work .tile:after{content:'+';position:absolute;right:16px;top:8px;color:white;font-size:28px;opacity:0}.work button:hover .tile:after{opacity:1}.work button:hover .tile>*{scale:1.08}.tile>*{transition:scale .65s}figcaption{display:flex;justify-content:space-between;padding-top:9px;gap:10px}figcaption span{color:#666;text-align:right}
+.blue{background:linear-gradient(145deg,#1636bd,#b1d9ff)}.lav{background:#dfceff}.lime{background:#d3ef88}.orange{background:#ff7826}
+.blue .phone{width:35%;transform:translateY(11%) rotate(-12deg)}.orange .coin{width:45%}
+.chart{background:white;padding:6%;width:75%;border-radius:12px;transform:rotate(-8deg);box-shadow:0 20px 30px #27340026;font-size:clamp(12px,1.4vw,32px)}.chart b{display:block;font-size:2em;margin:8% 0}.bars{display:flex;align-items:end;gap:4%;height:6vw}.bars i{background:#232323;flex:1;border-radius:4px}.bars i:last-child{background:#88bd28}
+.row{display:grid;grid-template-columns:1fr 2fr;border-top:1px solid #ccc;padding:24px 0;gap:12px}.row p{font-size:clamp(21px,2.7vw,56px);line-height:1.08;letter-spacing:-.05em}section .line{margin-bottom:3vw}#work .line{margin-bottom:.6vw}
+dialog{width:100%;height:100%;max-height:none;max-width:none;border:none;margin:0;padding:var(--g);color:inherit}dialog[open]{animation:open .45s both}@keyframes open{from{transform:translateY(100%)}}dialog::backdrop{background:#1116}body:has(dialog[open]){overflow:hidden}.bar{display:flex;justify-content:space-between;margin-bottom:6vw}dialog .tile{height:46vw;margin:3vw 0}dialog .tile>*{max-width:38%}dialog p{font-size:clamp(24px,3.3vw,72px);letter-spacing:-.055em;max-width:25em;line-height:1.1;margin:3vw 0}dialog a{text-decoration:underline}dialog button:hover{text-decoration:underline}
+#cursor{position:fixed;z-index:6;pointer-events:none;padding:22px 0;text-align:center;width:60px;border-radius:50%;background:#191919;color:white;font-size:13px;transform:translate(-50%,-50%) scale(0);transition:transform .2s}.reveal{opacity:0;transform:translateY(45px);transition:opacity .65s,transform .85s}.in{opacity:1;transform:none}
+@media(max-width:700px){header{display:flex;justify-content:space-between}header span{display:none}h1{height:78vw}h1 svg{width:84vw}#cursor{display:none}.intro,section{margin-top:18vw}.intro small{display:block;margin-bottom:15px}.strip .tile{width:57vw}.work,.work.rev{display:block}.work .tile,dialog .tile{height:78vw}.work button{width:100%;margin-bottom:28px}.work .cloud{width:50%}.orange .coin{width:72%}h2,.loop,h3{font-size:11vw}.line:after{width:7px;height:7px}.row{display:block}.row p{margin-top:12px}.bar{padding:8px 0;margin-bottom:15vw}dialog .tile{margin:8vw 0}dialog p{margin:8vw 0}.phone{border-width:3px}.chart{font-size:16px}.bars{height:20vw}.loop{margin-bottom:8vw}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+.cloud{clip-path:inset(14% 14% 17% 16.5% round 15%);animation-name:bob}.cloud[src="1.gif"]{clip-path:inset(14% 13% 17% 18% round 15%)}.cloud[src="3.gif"]{clip-path:inset(16% 11% 18% 24% round 15%)}@keyframes bob{0%,100%{transform:translateY(4%) rotate(-4deg)}50%{transform:translateY(-4%) rotate(5deg)}}.work button,.tile{min-width:0}.tile .cloud{filter:saturate(1.2)}@media(max-width:700px){.work .phone{width:48%}dialog .tile .cloud,dialog .tile .coin,dialog .tile .chart{max-width:75%}}
+.kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}.kit button{display:flex;flex-direction:column;align-items:flex-start}.kit svg{width:100%;border-radius:7px}.kitname{font-size:clamp(26px,2.55vw,54px);letter-spacing:-.06em;margin:16px 0 5px}.kittext{text-wrap:balance;color:#575757;line-height:1.35;max-width:32ch;letter-spacing:-.025em}.kit svg *{transition:transform .55s cubic-bezier(.23,1.4,.4,1),opacity .38s}.kit .sheet{transform-origin:200px 142px;transform:rotate(-9deg)}.fillin,.done{opacity:0}.done{transform-origin:289px 142px;transform:scale(.4)}.kit button:is(.over,[aria-pressed=true]) :is(.sheet,.done,.fillin){opacity:1;transform:none}.kit button:is(.over,[aria-pressed=true]) .pointer{transform:translate(6px,25px)}.kit button:is(.over,[aria-pressed=true]) .fig>:nth-child(1){transform:translate(-13px,-20px) rotate(-8deg)}.kit button:is(.over,[aria-pressed=true]) .fig>:nth-child(2){transform:translate(13px,-14px) rotate(10deg)}.kit button:is(.over,[aria-pressed=true]) .fig>:nth-child(3){transform:translateX(-14px)}.kit button:is(.over,[aria-pressed=true]) .fig>:nth-child(4){transform:translateX(18px)}.kit button:is(.over,[aria-pressed=true]) .fig>:nth-child(5){transform:translate(-7px,18px) rotate(7deg)}
+@media(max-width:700px){.kit{grid-template-columns:1fr;gap:32px}.kitname{margin-top:10px}.kittext{max-width:none}}
+.kit{row-gap:clamp(32px,3.5vw,72px)}
+.kit .palette{transition:fill .45s}
+.kit .motionball{transition:transform .85s cubic-bezier(.4,0,.6,1)}
+.kit button:is(.over,[aria-pressed=true]) .palette{fill:#5454fc}
+.kit button:is(.over,[aria-pressed=true]) .palette circle{transform:translateX(-18px)}
+.kit button:is(.over,[aria-pressed=true]) .screen{transform:scale(.48,1.23)}
+.kit button:is(.over,[aria-pressed=true]) .navmark{transform:translate(57px,-18px)}
+.kit button:is(.over,[aria-pressed=true]) .menuicon{transform:translate(-56px,-18px)}
+.kit button:is(.over,[aria-pressed=true]) .cover{transform:translateY(-21px) scaleX(.42)}
+.kit button:is(.over,[aria-pressed=true]) .panelA{transform:translate(48px,-23px) scaleX(.89)}
+.kit button:is(.over,[aria-pressed=true]) .panelB{transform:translate(-48px,23px) scaleX(.89)}
+.kit button:is(.over,[aria-pressed=true]) .motionball{transform:translate(250px,-120px) rotate(225deg)}
+@supports(offset-path:path("M0 0L1 1")){
+.kit .motionball{offset-path:path("M0 0 C125 0 125 -120 250 -120");offset-rotate:0deg;transition:offset-distance .85s ease-in-out,transform .85s ease-in-out}
+.kit button:is(.over,[aria-pressed=true]) .motionball{offset-distance:100%;transform:rotate(225deg)}
+}
+#tools{scroll-margin-top:0}.honor{display:grid;grid-template-columns:32% 1fr auto;align-items:center;gap:18px;padding:clamp(22px,2.4vw,42px) 0;border-top:1px solid #ccc}
+.honor p,.honor strong{font-size:clamp(22px,2.45vw,52px);line-height:1.1;letter-spacing:-.055em;font-weight:400}
+.honor strong{text-align:right;white-space:nowrap}
+.honor small{display:block;font-size:15px;letter-spacing:-.025em;color:#656565;margin-top:6px;line-height:1.35}
+@media(max-width:700px){.honor{grid-template-columns:1fr auto;gap:12px}.honor span{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}.honor span small{margin:0}.honor strong{align-self:start}.honor p{grid-column:1}.honor.feature p{grid-column:1/-1}}
+#tree{padding-bottom:var(--g)}
+
+@media(min-width:701px){
+ header span{pointer-events:none}
+ header nav{position:relative;z-index:2;align-items:center;isolation:isolate}
+
+}
+
+/* Selected projects use the same dual-image treatment and cases as Work. */
+#projects .home-project{display:block;min-width:0;width:100%;text-decoration:none}
+#projects .home-project figure{margin:0}
+#projects .home-cover{background:var(--cover-tint);border-radius:12px}
+#projects .home-cover>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#projects .home-cover>img:first-child{object-position:var(--cover-position,center)}
+#projects .home-cover-wash{background:var(--cover-tint);clip-path:ellipse(95% 0% at 50% 103%);transition:clip-path .48s cubic-bezier(.65,0,.24,1) .19s}
+#projects .home-cover-alternate{clip-path:ellipse(95% 0% at 50% 103%);scale:1.08;transition:clip-path .48s cubic-bezier(.65,0,.24,1),scale .7s}
+#projects .home-project.cover-ready:is(:hover,:focus-visible) .home-cover-wash{clip-path:ellipse(95% 132% at 50% 103%);transition-delay:0s}
+#projects .home-project.cover-ready:is(:hover,:focus-visible) .home-cover-alternate{clip-path:ellipse(95% 132% at 50% 103%);scale:1;transition:clip-path .55s cubic-bezier(.65,0,.24,1) .26s,scale .85s ease-out}
+#projects .home-cover:after{display:none}
+#projects .home-project figcaption{gap:12px}
+#projects .home-project figcaption span{color:#666}
+#projects .home-project:focus-visible{outline:2px solid #383aff;outline-offset:5px;border-radius:12px}
+@media(max-width:700px){#projects .home-project{margin-bottom:28px}#projects .home-cover{border-radius:9px}}
+@media(prefers-reduced-motion:reduce){#projects .home-cover>*{transition:none!important}}
+</style>
+<link rel="stylesheet" href="/tree.css"><link rel="stylesheet" href="/hero.css"><link rel="stylesheet" href="/about.css"><link rel="stylesheet" href="/honors.css"><link rel="stylesheet" href="/insights.css"><link rel="stylesheet" href="/approach.css"><link rel="stylesheet" href="/page-nav.css"><body id=home>
+<header class="siteNav"><a href="/" aria-label="Home"><svg width="29" viewBox="0 0 30 26"><path d="M0 0H15V26Z M16 0H30L16 13Z M16 14A12 12 0 0 1 28 26H16Z"/></svg></a><a href="/">Vishu Das</a><b>UI/UX Designer</b><nav aria-label="Main"><a href="/" aria-current="page">Home</a><a href="/about" id="openAbout">About</a><a href="/work">Work</a><a href="/contact">Contact</a></nav></header>
+<div id="hero">
+<div class="stage">
+<canvas class="heroDots" aria-hidden="true"></canvas>
+<h1 aria-label="Hi, I’m Vishu Das. I design digital products that feel human.">
+<span>Hi, I’m Vishu Das.</span>
+<span>I design <i id="slot"></i> digital</span>
+<span>products that</span>
+<span>feel human.</span>
+</h1>
+<video id="film" muted loop playsinline preload="auto" poster="/still.webp" src="/loop.mp4" aria-label="Rotating chrome sculpture"></video>
+<div class="caption"><span>Based in India</span><span>Scroll to explore</span><button id="playback">Pause motion</button></div>
+</div>
+</div>
+<main>
+<section id="about" aria-labelledby="about-title">
+<div class="line"><h2 id="about-title">WHO I AM</h2></div>
+<article class="reveal">
+<svg aria-hidden="true" class="vmark" viewBox="0 0 30 26"><path d="M0 0H15V26Z M16 0H30L16 13Z M16 14A12 12 0 0 1 28 26H16Z"/></svg>
+<h3>hi, i’m <span>vishu.<svg aria-hidden="true" class="inkdash" viewBox="0 0 150 28" preserveAspectRatio="none">
+<defs><filter id="bristle" x="-5%" y="-40%" width="110%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".09 .95" numOctaves="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter></defs>
+<g filter="url(#bristle)" fill="#028650"><path d="M2 19Q49 10 144 4L83 12L134 9Q67 17 3 27Z"/><path d="M0 18L103 8L2 22M6 27L129 11L30 21M25 15L150 2L64 13"/></g>
+<path d="M4 21Q57 13 139 6M9 25L112 12M3 19L117 7" fill="none" stroke="#086937" stroke-width=".6"/></svg></span></h3>
+<p class="descriptor">ui/ux designer. gamer. endlessly curious.</p>
+<p>I’m Vishu Das, a UI/UX designer based in India <span class="mini" aria-hidden="true">🇮🇳</span>. I’m an ambivert. Give me a few minutes to warm up and you’ll wonder where the quiet guy went.</p>
+<p>I’m usually the one who asks “wait, how does that work?” <span class="mini" aria-hidden="true">👀</span> One quick search later, I’ve got twelve tabs open and a new favourite subject.</p>
+<p>My sense of humour is probably best explained by the stickers I send <span class="mini" aria-hidden="true">😼</span>. Somewhere in my collection there’s a cat with the right expression for every conversation.</p>
+<p>After hours, you’ll probably find me gaming <span class="mini" aria-hidden="true">🎮</span>. Sometimes I open a game to play and end up studying how the menu moves. Occupational hazard.</p>
+<a href="/about" target="_self" data-about-link class="moreBio">More about me ↗</a></article></section>
+<div class=strip aria-hidden=true><div class=track></div></div>
+<section id="insights" aria-labelledby="insights-title">
+<div class="line reveal"><h2 id="insights-title">HOW I VIEW<br>UI/UX DESIGN</h2><span>Insights</span></div>
+<div class="insight-list">
+<article class="reveal" style="--delay:0ms">
+<svg aria-hidden="true" viewBox="0 0 360 200" style="background:#ffb1e9"><defs><linearGradient id="sparkInk" x2="0" y2="1"><stop stop-color="#ff6739"/><stop offset="1" stop-color="#ff9595"/></linearGradient></defs><g><path fill="url(#sparkInk)" d="M180 25Q188 90 252 100Q188 108 180 175Q172 109 108 100Q172 91 180 25Z"/></g></svg>
+<div class="insight-copy"><h3>Where does the eye go first?</h3><p>I use size, spacing and contrast to make the most important thing easy to find.</p>
+<details><summary aria-label="Read more about Where does the eye go first?"><span>Read more</span><span>Read less</span></summary><p>I zoom out until I can barely read the words. If three buttons still compete for attention, I rethink their visual weight. Sometimes a little more space around the main action is enough.</p></details></div>
+</article>
+<article class="reveal" style="--delay:90ms">
+<svg aria-hidden="true" viewBox="0 0 360 200" style="background:#602044"><defs><linearGradient id="archInk" x2="0" y2="1"><stop stop-color="#ffaee3"/><stop offset="1" stop-color="#75325b"/></linearGradient></defs><g><path fill="url(#archInk)" d="M108 100a72 72 0 0 1 144 0Z"/><path fill="url(#archInk)" d="M108 172a72 72 0 0 1 144 0Z"/></g></svg>
+<div class="insight-copy"><h3>What happens after a tap?</h3><p>A small change in a button can tell someone their tap worked and what happens next.</p>
+<details><summary aria-label="Read more about What happens after a tap?"><span>Read more</span><span>Read less</span></summary><p>I design the moments between screens too. A button can show progress while someone waits, then confirm that the change was saved. If something fails, I keep their input and give them a way to retry.</p></details></div>
+</article>
+<article class="reveal" style="--delay:180ms">
+<svg aria-hidden="true" viewBox="0 0 360 200" style="background:#b9d5fc"><defs><linearGradient id="orbInk" x2="0" y2="1"><stop stop-color="#fff8ee"/><stop offset="1" stop-color="#d2e3ff"/></linearGradient><linearGradient id="orbLow" x2="0" y2="1"><stop stop-color="#58153e"/><stop offset="1" stop-color="#b9d5fc"/></linearGradient></defs><g><path fill="url(#orbInk)" d="M108 100a72 72 0 0 1 144 0Z"/><path fill="url(#orbLow)" d="M108 100a72 72 0 0 0 144 0Z"/></g></svg>
+<div class="insight-copy"><h3>Who can use this design?</h3><p>I check how the interface works with a keyboard, larger text and less motion.</p>
+<details><summary aria-label="Read more about Who can use this design?"><span>Read more</span><span>Read less</span></summary><p>I follow the focus indicator through the page and check that it moves in a sensible order. Then I enlarge the text and look for clipped labels. I pair colour with words or icons so a warning still makes sense without it.</p></details></div>
+</article>
+</div></section>
+<section id=work><div class=line><h2>WORK</h2><span>Selected Work<br>(2026)</span></div><div class=loop aria-hidden=true><div class=track></div></div><div id=projects>
+<div class="work reveal"><a class="home-project" href="/work/skate-supply-india" aria-label="View Skate Supply India case study" style="--cover-tint:#ff571c;--cover-position:50% 69%">
+ <figure><div class="tile home-cover"><img src="/pairs/5.webp" alt="" loading="lazy" decoding="async"><div class="home-cover-wash" aria-hidden="true"></div><img class="home-cover-alternate" src="/pairs/6.webp" alt="" loading="eager" decoding="async"></div><figcaption>Skate Supply India<span>Choosing a first board or a new deck</span></figcaption></figure>
+ </a><a class="home-project" href="/work/7-seers" aria-label="View 7 Seers case study" style="--cover-tint:#7351ff;--cover-position:50% 50%">
+ <figure><div class="tile home-cover"><img src="/pairs/1.webp" alt="" loading="lazy" decoding="async"><div class="home-cover-wash" aria-hidden="true"></div><img class="home-cover-alternate" src="/pairs/2.webp" alt="" loading="eager" decoding="async"></div><figcaption>7 Seers<span>From job search to interview prep</span></figcaption></figure>
+ </a></div>
+<div class="work rev reveal"><a class="home-project" href="/work/fitnova" aria-label="View Fitnova case study" style="--cover-tint:#bdf638;--cover-position:50% 50%">
+ <figure><div class="tile home-cover"><img src="/pairs/7.webp" alt="" loading="lazy" decoding="async"><div class="home-cover-wash" aria-hidden="true"></div><img class="home-cover-alternate" src="/pairs/8.webp" alt="" loading="eager" decoding="async"></div><figcaption>Fitnova<span>Tracking sets between exercises</span></figcaption></figure>
+ </a><a class="home-project" href="/work/ca-management" aria-label="View CA Management case study" style="--cover-tint:#146a54;--cover-position:46% center">
+ <figure><div class="tile home-cover"><img src="/pairs/3.webp" alt="" loading="lazy" decoding="async"><div class="home-cover-wash" aria-hidden="true"></div><img class="home-cover-alternate" src="/pairs/4.webp" alt="" loading="eager" decoding="async"></div><figcaption>CA Management<span>Tracking client filings and deadlines</span></figcaption></figure>
+ </a></div>
+</div><a href="/work" style="display:block;margin:3em auto;width:fit-content;font-size:22px">View all work ↗</a></section>
+<section id="approach" aria-labelledby="method">
+<div class="method-pin">
+<div class="method-heading"><h2 id="method">HOW I APPROACH</h2><span>Zenvio<br>Scroll to explore</span></div>
+<div class="studio">
+<div class="brief"><small id="chapter"></small><h3></h3><p></p><em></em></div>
+<div class="canvas" data-step="0">
+<div class="scene idea" aria-label="Notes on the cost and the amount received">
+<button class="memo backnote" data-reply="5 AUD, included" aria-pressed="false"><span>What’s the<br>fee?</span></button>
+<button class="memo side" data-reply="Today" aria-pressed="false"><span>When will<br>it arrive?</span></button>
+<button class="memo front" data-reply="₹54,725" aria-pressed="false"><i></i><span>How much<br>will they <em>get?</em></span>
+<svg viewBox="0 0 200 60"><path d="M24 44Q80 16 180 21Q102 27 53 46"/></svg></button>
+<svg class="scribble" viewBox="0 0 160 100"><path d="M8 9C82 15 73 96 43 62S113 21 145 67M118 65L147 69L142 43"/></svg>
+</div>
+<div class="scene sketch" hidden>
+<div class="compare"><div class="under"></div><div class="over"></div><div class="divider"><b>↔</b></div>
+<input type="range" min="0" max="100" value="50" aria-label="Reveal finished interface"></div>
+</div>
+<div class="scene polish" hidden>
+<div class="transfer"><b>Send money</b><small>You send</small><div><strong id="giving">1,000.00</strong> <span>AUD</span></div><hr>
+<p>Transfer fee <span>5.00 AUD</span></p><p>Exchange rate <span>₹55.00</span></p><hr><small>They receive</small><div><strong id="getting">54,725.00</strong> <span>INR</span></div></div>
+<label class="adjust">Amount in AUD<input type="range" min="100" max="3000" step="50" value="1000" aria-label="Amount in AUD"></label>
+</div>
+<div class="scene tryout" hidden>
+<div class="transfer"><div id="review"><b>Review transfer</b><small>They receive</small><div>₹54,725.00</div><hr><p>You send <span>1,000 AUD</span></p><p>Fee included <span>5 AUD</span></p><p>Estimated arrival <span>Today</span></p><button id="confirmDemo">Confirm demo</button></div>
+<div id="sent" hidden><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#118c64"/><path d="M18 32l10 10 19-21" stroke="#fff" stroke-width="5" fill="none"/></svg><b>Demo complete</b><p>No money was sent.</p><button id="again">Try again</button></div></div>
+</div>
+</div></div>
+<div class="steps" aria-label="Design process">
+<button>Discover</button><button>Sketch</button><button>Design</button><button>Test</button>
+</div></div></section>
+<section class="reveal toolkit" id="skills"><div id="tools" class=line><h2>SKILLS</h2><span>Design &amp; Process</span></div>
+<div class="kit">
+<button aria-pressed="false" aria-label="UX Design · Toggle wireframe and final interface">
+<svg viewBox="0 0 400 284" aria-hidden="true" style="background:#e2ebff">
+<defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#284ba5" opacity=".24"/></pattern></defs>
+<path fill="url(#dots)" d="M0 0h400v284H0z"/>
+<g class="sheet"><rect x="97" y="64" width="206" height="156" rx="12" fill="white" stroke="#2659ff" stroke-width="2"/>
+<g fill="#ccd9ff"><rect x="112" y="81" width="176" height="75" rx="5"/><rect x="112" y="169" width="88" height="8" rx="4"/><rect x="112" y="187" width="57" height="8" rx="4"/><rect x="225" y="168" width="63" height="29" rx="14"/></g>
+<path d="M112 81L288 156M112 156L288 81" stroke="#96aff9"/>
+<g class="fillin"><rect x="112" y="81" width="176" height="75" rx="5" fill="#2557fa"/><path d="M112 144L173 96L230 156H115Z" fill="#97cdff"/><circle cx="244" cy="109" r="15" fill="#ffe16a"/><rect x="225" y="168" width="63" height="29" rx="14" fill="#2557fa"/></g></g>
+<path class="pointer" d="M247 157l52 32-23 5-11 22z" stroke="white" stroke-width="3" stroke-linejoin="round" fill="#2659ff"/>
+</svg><span class=kitname>UX Design</span><span class=kittext>User flows, wireframes and information architecture</span></button>
+<button aria-pressed="false" aria-label="Figma · Toggle component layout">
+<svg viewBox="0 0 400 284" aria-hidden="true" style="background:#f3f2f0">
+<g transform="translate(200 142) rotate(-10)"><g class="fig">
+<path fill="#f24e1e" d="M0-90H-30A30 30 0 0 0-30-30H0Z"/>
+<path fill="#ff7262" d="M0-90H30A30 30 0 0 1 30-30H0Z"/>
+<path fill="#a259ff" d="M0-30H-30A30 30 0 0 0-30 30H0Z"/>
+<circle cx="30" r="30" fill="#1abcfe"/>
+<path fill="#0acf83" d="M0 30H-30A30 30 0 1 0 0 60Z"/>
+</g></g></svg><span class=kitname>Figma</span><span class=kittext>Auto layout, reusable components and design systems</span></button>
+<button aria-pressed="false" aria-label="Prototyping · Toggle payment confirmation">
+<svg viewBox="0 0 400 284" aria-hidden="true" style="background:#e5dafd">
+<g fill="white" stroke="#8660ed" stroke-width="2"><rect x="58" y="60" width="107" height="166" rx="14"/><rect x="235" y="60" width="107" height="166" rx="14"/></g>
+<g fill="#e7e2fb"><rect x="71" y="79" width="81" height="47" rx="6"/><rect x="71" y="139" width="68" height="6" rx="3"/><rect x="71" y="151" width="47" height="6" rx="3"/></g>
+<rect x="71" y="183" width="81" height="26" rx="13" fill="#7850ee"/><path d="M108 189L119 196L108 203Z" fill="white"/>
+<path d="M152 196C239 196 160 142 235 142" fill="none" stroke="#7543e6" stroke-width="3"/><circle cx="152" cy="196" r="6" fill="#7543e6"/><circle cx="235" cy="142" r="6" fill="#7543e6"/>
+<circle cx="289" cy="142" r="30" fill="#eee8ff"/><path d="M283 131L299 142L283 153Z" fill="#8655ed"/>
+<g class="done"><circle cx="289" cy="142" r="30" fill="#00b777"/><path d="M276 142l9 9 17-19" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/></g>
+</svg><span class=kitname>Prototyping</span><span class=kittext>Interactive flows, transitions and microinteractions</span></button>
+<button aria-pressed="false" aria-label="UI Design · Toggle colour palette">
+<svg viewBox="0 0 400 284" aria-hidden="true" style="background:#ffe2ca">
+<g transform="translate(200 142) rotate(-8)">
+<rect x="-106" y="-77" width="212" height="154" rx="14" fill="white"/>
+<text x="-90" y="17" font-size="93" letter-spacing="-8" fill="#242120">Aa</text>
+<g class="palette" fill="#ff632d"><circle cx="60" cy="-21" r="31"/><path d="M-83 38h166a8 8 0 0 1 0 16H-83a8 8 0 0 1 0-16"/></g>
+<circle cx="77" cy="-21" r="31" fill="#ffd336" style="mix-blend-mode:multiply"/>
+</g></svg><span class=kitname>UI Design</span><span class=kittext>Typography, colour palettes and visual hierarchy</span></button>
+<button aria-pressed="false" aria-label="Responsive Design · Switch between desktop and mobile layouts">
+<svg viewBox="0 0 400 284" aria-hidden="true" style="background:#d7f3de">
+<g transform="translate(200 142)" fill="#08765b">
+<rect class="screen" x="-119" y="-81" width="238" height="162" rx="12" fill="white" stroke="#08765b" stroke-width="3"/>
+<g class="navmark"><circle cx="-96" cy="-60" r="7"/><rect x="-81" y="-63" width="34" height="6" rx="3"/></g>
+<g class="menuicon"><rect x="78" y="-64" width="21" height="3"/><rect x="78" y="-57" width="21" height="3"/></g>
+<rect class="cover" x="-103" y="-39" width="206" height="55" rx="6" fill="#49be90"/>
+<rect class="panelA" x="-103" y="26" width="98" height="39" rx="6" fill="#b8eccd"/>
+<rect class="panelB" x="5" y="26" width="98" height="39" rx="6" fill="#ffe58d"/>
+</g></svg><span class=kitname>Responsive Design</span><span class=kittext>Adaptive layouts for mobile, tablet and desktop</span></button>
+<button aria-pressed="false" aria-label="Motion Design · Move a shape along a curved path">
+<svg viewBox="0 0 400 284" aria-hidden="true" style="background:#ffdeea">
+<path d="M75 202C200 202 200 82 325 82" fill="none" stroke="#b42662" stroke-width="3"/>
+<path d="M75 202H200V82H325" fill="none" stroke="#ba3374" stroke-dasharray="5 5"/>
+<g fill="white" stroke="#b42662" stroke-width="2"><circle cx="75" cy="202" r="7"/><circle cx="325" cy="82" r="7"/><rect x="194" y="76" width="12" height="12"/><rect x="194" y="196" width="12" height="12"/></g>
+<g transform="translate(75 202)"><g class="motionball"><circle r="30" fill="#f53780"/><path d="M-15 0H15M0-15V15" stroke="white" stroke-width="5" stroke-linecap="round"/></g></g>
+</svg><span class=kitname>Motion Design</span><span class=kittext>Scroll animations, timing and easing curves</span></button>
+</div></section>
+
+<section class="reveal honors" id="awards">
+<div class=line><h2>AWARDS</h2><span>Recognition</span></div>
+<div class="honor" data-art="2"><div class="award-label"><div>DCGA<small>2025</small></div></div><p>Branding<small>Skyline</small></p><strong>Gold winner</strong></div>
+<div class="honor" data-art="3"><div class="award-label"><div>DCGA<small>2025</small></div></div><p>Best Website &amp; UI/UX Design<small>Skyline</small></p><strong>Gold medal</strong></div>
+<div class="honor" data-art="4"><div class="award-label"><div>24FPS International Awards<small>2025</small></div></div><p>International competition</p><strong>10th place</strong></div>
+<div class="honor" data-art="1"><div class="award-label"><div>DCGA<small>2026</small></div></div><p>Branding<small>Skate Supply India</small></p><strong>Gold winner</strong></div>
+<div class="honor" data-art="5"><div class="award-label"><div>DCGA<small>2026</small></div></div><p>Best Website &amp; UI/UX Design<small>Skate Supply India</small></p><strong>Gold winner</strong></div>
+</section>
+<section id="tree" aria-labelledby="treetitle">
+<div class=line><h2 id=treetitle>LETTER TREE</h2><span>Guestbook</span></div>
+<div class=meadow>
+<div class=treetop><p>What stayed with you?</p><span>Open a letter or leave one of your own.</span><button class=ink id=write>Leave a letter</button></div>
+<div class=arbor><svg id=canopy viewBox="0 0 1000 550" aria-hidden="true"></svg><div id=mail></div></div>
+<div class=treefoot><span role=status id=count></span><button id=retry hidden>Retry</button></div>
+</div>
+</section>
+</main>
+<dialog aria-label="Details"></dialog><div id=cursor aria-hidden=true>View</div>
+<script>
+(() => {
+  const aboutHTML = "\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\u003ctitle>About Vishu Das — UI/UX Designer\u003c/title>\u003clink rel=\"stylesheet\" href=\"/bio.css\">\u003clink rel=\"stylesheet\" href=\"/studio.css\">\u003clink rel=\"stylesheet\" href=\"/os.css\">\u003clink rel=\"stylesheet\" href=\"/page-nav.css\">\u003c/head>\n\u003cbody>\n\u003cheader class=\"siteNav\">\u003ca href=\"/\" aria-label=\"Home\">\u003csvg width=\"29\" viewBox=\"0 0 30 26\">\u003cpath d=\"M0 0H15V26Z M16 0H30L16 13Z M16 14A12 12 0 0 1 28 26H16Z\"/>\u003c/svg>\u003c/a>\u003ca href=\"/\">Vishu Das\u003c/a>\u003cb>UI/UX Designer\u003c/b>\u003cnav aria-label=\"Main\">\u003ca href=\"/\">Home\u003c/a>\u003ca href=\"/about\" aria-current=\"page\">About\u003c/a>\u003ca href=\"/work\" target=\"_parent\">Work\u003c/a>\u003ca href=\"/contact\" target=\"_parent\">Contact\u003c/a>\u003c/nav>\u003c/header>\n\u003cmain>\n\u003cdiv class=\"hero\">\n\u003cdiv class=\"intro\">\n\u003cdiv class=\"status\">\u003ci>\u003c/i> India \u003ctime>\u003c/time>\u003c/div>\n\u003ch1>\u003cspan>\u003cb>Hey, I’m\u003c/b>\u003c/span>\u003cspan>\u003cb>Vishu Das.\u003c/b>\u003c/span>\u003c/h1>\n\u003cdiv class=\"bio\" aria-live=\"polite\">\u003cp>I’m a UI/UX designer who loves making complicated things feel simple. I’m also the guy who opens a game and spends ten minutes admiring the menus.\u003c/p>\u003c/div>\n\u003ca class=\"scroll\" href=\"#story\">A little more about me \u003cspan>↓\u003c/span>\u003c/a>\n\u003c/div>\n\u003cdiv class=\"poster\">\n\u003cdiv class=\"switch\" role=\"group\" aria-label=\"Choose a side of Vishu\">\u003cbutton aria-pressed=\"true\">Designer\u003c/button>\u003cbutton aria-pressed=\"false\">Gamer\u003c/button>\u003c/div>\n\u003csvg class=\"mascot\" viewBox=\"0 0 600 540\" aria-label=\"A smiling retro computer in yellow sneakers waving a peace sign\" role=\"img\">\n\u003cdefs>\u003cpath id=\"shine\" d=\"M0 -30Q3 -3 24 0Q3 3 0 30Q-3 3 -24 0Q-3 -3 0 -30Z\"/>\u003c/defs>\n\u003cellipse cx=\"298\" cy=\"484\" rx=\"171\" ry=\"13\" fill=\"#181818\" opacity=\".16\"/>\n\u003cg stroke=\"#181818\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"#fff9ea\">\n\u003cg class=\"sparks\" fill=\"#ffdf44\" stroke-width=\"3\">\u003cuse href=\"#shine\" x=\"81\" y=\"166\"/>\u003cuse href=\"#shine\" x=\"495\" y=\"353\"/>\u003cuse href=\"#shine\" transform=\"translate(381 60) scale(.62)\"/>\u003c/g>\n\u003cg fill=\"none\" stroke-width=\"24\">\u003cpath d=\"M245 321Q253 393 208 439\"/>\u003cpath d=\"M333 321Q340 379 371 435\"/>\u003c/g>\n\u003cg id=\"shoe\">\u003cpath fill=\"#ffda37\" d=\"M241 423q-26-7-43-22c-8-5-13 4-17 13-33-8-72 6-70 45l122 8Z\"/>\u003cpath d=\"M112 451q55 9 121 5l1 16q-55 13-121-1q-8-7-1-20Z\"/>\u003cpath d=\"M156 413l-6 12m23-11-6 13m18-10-4 11\"/>\u003c/g>\u003cuse href=\"#shoe\" transform=\"translate(581 0) scale(-1 1)\"/>\n\u003cg class=\"body\">\n\u003cpath d=\"M180 240Q80 236 99 343M400 251Q481 266 485 177\" fill=\"none\" stroke-width=\"22\"/>\n\u003cg class=\"wave\">\u003cpath d=\"M462 174C442 154 445 137 450 121L442 77C440 57 459 55 466 76L480 110L491 66C495 47 516 51 513 71L506 115Q530 118 521 145Q517 168 499 177Z\"/>\u003cpath d=\"M453 122Q501 113 492 136L474 142Q487 147 484 158M506 115Q480 111 498 139Q516 154 521 131\"/>\u003crect x=\"457\" y=\"168\" width=\"52\" height=\"20\" rx=\"10\"/>\u003c/g>\n\u003cpath d=\"M80 337Q50 353 72 381Q78 395 90 388Q102 400 114 385Q127 388 127 370L128 347L116 334Z\"/>\u003cpath d=\"M91 389l-3-16m26 12-3-13\"/>\u003crect x=\"73\" y=\"323\" width=\"55\" height=\"21\" rx=\"10\"/>\n\u003cg transform=\"rotate(-6 290 236)\">\n\u003crect x=\"141\" y=\"101\" width=\"289\" height=\"254\" rx=\"42\" fill=\"#b6ab99\"/>\n\u003crect x=\"137\" y=\"101\" width=\"257\" height=\"254\" rx=\"40\"/>\n\u003crect x=\"156\" y=\"120\" width=\"219\" height=\"168\" rx=\"29\" fill=\"#181818\"/>\n\u003crect class=\"screen\" x=\"161\" y=\"130\" width=\"209\" height=\"154\" rx=\"25\" fill=\"#3959ed\"/>\n\u003cg class=\"face\" stroke=\"none\" fill=\"#fff\">\u003cg class=\"blink\">\u003cellipse cx=\"230\" cy=\"202\" rx=\"13\" ry=\"29\"/>\u003cellipse cx=\"296\" cy=\"202\" rx=\"13\" ry=\"29\"/>\u003c/g>\u003cpath d=\"M245 242q18 18 36 0\" stroke=\"white\" stroke-width=\"6\" fill=\"none\"/>\u003c/g>\n\u003cpath class=\"heart\" fill=\"#ff567e\" stroke=\"none\" d=\"M265 253l-48-48v-30h12v-12h24v12h24v-12h24v12h12v30Z\"/>\n\u003cpath d=\"M169 148q2-11 18-11\" stroke=\"#fff\" stroke-width=\"4\" opacity=\".65\" fill=\"none\"/>\n\u003ccircle cx=\"180\" cy=\"320\" r=\"9\" fill=\"#a6f786\"/>\u003cpath d=\"M274 319h84\" stroke-width=\"10\"/>\u003cpath d=\"M405 264v52m12-56v43\" stroke-width=\"4\"/>\n\u003c/g>\u003c/g>\u003c/g>\u003c/svg>\n\u003cspan class=\"note\">always curious.\u003c/span>\n\u003c/div>\u003c/div>\n\u003csection id=\"story\">\n\u003cdiv class=\"line\">Getting to know me \u003cspan>01 / 03\u003c/span>\u003c/div>\n\u003cdiv class=\"pair\">\n\u003cdiv>\u003ch2>Quiet at first.\u003cbr>\u003cem>Give me five.\u003c/em>\u003c/h2>\n\u003cp>I’m an ambivert. In a new group, I’ll probably spend the first few minutes listening. Once I’m comfortable, good luck getting me to stop making jokes.\u003c/p>\n\u003cdiv class=\"controls\">\u003cbutton aria-label=\"Previous card\">←\u003c/button>\u003coutput aria-live=\"polite\">1 / 3\u003c/output>\u003cbutton aria-label=\"Next card\">→\u003c/button>\u003c/div>\u003c/div>\n\u003cdiv class=\"deck\">\n\u003carticle style=\"--paper:#ffcf65\">\u003cspan>First impressions\u003c/span>\n\u003csvg viewBox=\"0 0 320 220\">\u003cg stroke=\"#161616\" stroke-width=\"5\" stroke-linejoin=\"round\">\u003cpath fill=\"#fff9eb\" d=\"M70 172C-3 134 31 20 157 20S329 133 207 174Q180 184 132 182L67 205L89 177Z\"/>\u003cg class=\"ellipsis\" fill=\"#171717\">\u003ccircle cx=\"108\" cy=\"103\" r=\"10\"/>\u003ccircle cx=\"160\" cy=\"103\" r=\"10\"/>\u003ccircle cx=\"212\" cy=\"103\" r=\"10\"/>\u003c/g>\u003c/g>\u003c/svg>\u003cb>Listening mode\u003c/b>\u003c/article>\n\u003carticle style=\"--paper:#cfbfff\">\u003cspan>My favourite question\u003c/span>\n\u003csvg viewBox=\"0 0 320 220\">\u003cg stroke=\"#171717\" stroke-width=\"6\" fill=\"#fff9e9\">\u003cellipse cx=\"105\" cy=\"110\" rx=\"60\" ry=\"83\"/>\u003cellipse cx=\"216\" cy=\"110\" rx=\"60\" ry=\"83\"/>\u003c/g>\u003cg class=\"pupils\">\u003cellipse cx=\"129\" cy=\"105\" rx=\"26\" ry=\"43\"/>\u003cellipse cx=\"240\" cy=\"105\" rx=\"26\" ry=\"43\"/>\u003c/g>\u003c/svg>\u003cb>But why?\u003c/b>\u003c/article>\n\u003carticle style=\"--paper:#c9f47c\">\u003cspan>After five minutes\u003c/span>\n\u003csvg viewBox=\"0 0 320 220\">\u003cg class=\"laugh\" stroke=\"#171717\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003ccircle fill=\"#ffda48\" cx=\"160\" cy=\"110\" r=\"95\"/>\u003cpath fill=\"none\" d=\"M109 64l29 18-32 10m105-28-29 18 32 10\"/>\u003cpath d=\"M96 117h128Q160 256 96 117Z\"/>\u003cpath fill=\"#ff7875\" d=\"M126 161Q160 131 194 161Q160 204 126 161Z\"/>\u003c/g>\u003c/svg>\u003cb>One more joke.\u003c/b>\u003c/article>\n\u003c/div>\u003c/div>\u003c/section>\n\u003csection id=\"craft\">\u003cdiv class=\"line\">What catches my eye \u003cspan>02 / 03\u003c/span>\u003c/div>\n\u003ch2>I notice the \u003cem>little things.\u003c/em>\u003c/h2>\n\u003cdiv class=\"samples\">\n\u003carticle>\u003cdiv class=\"art type\" aria-hidden=\"true\">\u003ci>A\u003c/i>\u003ci>a\u003c/i>\u003c/div>\u003ch3>Letters with personality\u003c/h3>\u003cp>I can spend ages swapping typefaces in Figma. The same two words can sound serious, friendly or a little cheeky just by changing the shape of the letters.\u003c/p>\u003c/article>\n\u003carticle>\u003cdiv class=\"art print\" aria-hidden=\"true\">\u003cdiv>GOOD\u003cbr>STUFF\u003cspan>✳\u003c/span>\u003c/div>\u003c/div>\u003ch3>Design I can hold\u003c/h3>\u003cp>I love working on identities, posters and packaging. On a screen I can zoom in forever. A menu on a wall has to work from the other side of the room.\u003c/p>\u003c/article>\n\u003carticle>\u003cdiv class=\"art motion\" aria-hidden=\"true\">\u003cdiv>\u003c/div>\u003c/div>\u003ch3>Timing that feels right\u003c/h3>\u003cp>I’ll replay a tiny animation just to see where it slows down. My favourite part of prototyping is finding the exact moment a button feels like it’s responding to me.\u003c/p>\u003c/article>\n\u003c/div>\u003c/section>\n\u003csection id=\"studio\" aria-label=\"Inside my design studio\">\n\u003cdiv class=\"viewport\">\n\u003cdiv class=\"room\" role=\"group\" aria-label=\"A designer wearing headphones at his desk, working in Figma\">\n\u003cdiv class=\"monitor\">\n\u003cdiv class=\"bar\">\u003csvg viewBox=\"0 0 20 30\" width=\"12\">\u003cpath fill=\"#f24e1e\" d=\"M10 0H5a5 5 0 0 0 0 10h5z\"/>\u003cpath fill=\"#ff7262\" d=\"M10 0h5a5 5 0 0 1 0 10h-5z\"/>\u003cpath fill=\"#a259ff\" d=\"M10 10H5a5 5 0 0 0 0 10h5z\"/>\u003ccircle cx=\"15\" cy=\"15\" r=\"5\" fill=\"#1abcfe\"/>\u003cpath fill=\"#0acf83\" d=\"M10 20H5a5 5 0 1 0 5 5z\"/>\u003c/svg> Figma \u003cspan>Drafts / Vishu’s playground\u003c/span>\u003cb>VD\u003c/b>\u003c/div>\n\u003cdiv class=\"layers\">\u003cb>Layers\u003c/b>\u003cbr>⌗ &nbsp; Poster\u003cbr>　◇ &nbsp; Flower\u003cbr>　T &nbsp; Hello\u003cbr>　□ &nbsp; Paper\u003c/div>\n\u003cdiv class=\"board\">\u003cdiv class=\"poster-art\">\u003cspan>Hello!\u003c/span>\u003csvg viewBox=\"0 0 180 180\" aria-hidden=\"true\">\u003cg class=\"petals\">\u003cellipse cx=\"90\" cy=\"48\" rx=\"22\" ry=\"44\" transform=\"rotate(0 90 90)\"/>\u003cellipse cx=\"90\" cy=\"48\" rx=\"22\" ry=\"44\" transform=\"rotate(36 90 90)\"/>\u003cellipse cx=\"90\" cy=\"48\" rx=\"22\" ry=\"44\" transform=\"rotate(72 90 90)\"/>\u003cellipse cx=\"90\" cy=\"48\" rx=\"22\" ry=\"44\" transform=\"rotate(108 90 90)\"/>\u003cellipse cx=\"90\" cy=\"48\" rx=\"22\" ry=\"44\" transform=\"rotate(144 90 90)\"/>\u003cellipse cx=\"90\" cy=\"48\" rx=\"22\" ry=\"44\" transform=\"rotate(180 90 90)\"/>\u003cellipse cx=\"90\" cy=\"48\" rx=\"22\" ry=\"44\" transform=\"rotate(216 90 90)\"/>\u003cellipse cx=\"90\" cy=\"48\" rx=\"22\" ry=\"44\" transform=\"rotate(252 90 90)\"/>\u003cellipse cx=\"90\" cy=\"48\" rx=\"22\" ry=\"44\" transform=\"rotate(288 90 90)\"/>\u003cellipse cx=\"90\" cy=\"48\" rx=\"22\" ry=\"44\" transform=\"rotate(324 90 90)\"/>\u003c/g>\u003ccircle cx=\"90\" cy=\"90\" r=\"42\" fill=\"#ffdc48\"/>\u003cpath d=\"M78 76v13m24-13v13m-30 10q18 23 36 0\" fill=\"none\" stroke=\"#15151f\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003c/svg>\u003csmall>VISHU DAS &nbsp; ✳ &nbsp; DESIGN STUDIO\u003c/small>\u003c/div>\n\u003cdiv class=\"pointer\">Vishu\u003c/div>\u003c/div>\n\u003cdiv class=\"properties\">\u003cb>Design\u003c/b> &nbsp; Prototype\u003chr>Position\u003cbr>X &nbsp; 120 &nbsp; Y &nbsp; 64\u003chr>Fill\u003cbr>\u003ci>\u003c/i> &nbsp; \u003cspan>5545ED\u003c/span>\u003chr>Effects &nbsp; +\u003c/div>\n\u003c/div>\n\u003cimg src=\"/designer.svg\" class=\"guy\" alt=\"\">\n\u003c/div>\n\u003cdiv class=\"hint\">Scroll into my studio ↓\u003c/div>\n\u003cdiv class=\"gate\" inert>\u003cbutton id=\"enterWorld\">Enter the world ↗\u003c/button>\u003cbutton class=\"leave\">Leave\u003c/button>\u003c/div>\n\u003cdiv class=\"editbar\" inert>\u003cbutton id=\"color\">Colour\u003c/button>\u003cbutton id=\"shape\">Shape\u003c/button>\u003cbutton id=\"word\">Text\u003c/button>\u003cbutton class=\"leave\">Leave ↘\u003c/button>\u003c/div>\n\u003c/div>\n\u003c/section>\n\u003c/main>\n\u003cfooter id=\"end\" tabindex=\"-1\">\u003ca href=\"/work\" target=\"_parent\">See my work \u003cspan>↗\u003c/span>\u003c/a>\u003ca href=\"mailto:vishuds065@gmail.com\">vishuds065@gmail.com\u003c/a>\u003c/footer>\n\u003cscript src=\"/bio.js\">\u003c/script>\u003cscript src=\"/sprint.js\">\u003c/script>\u003clink rel=\"stylesheet\" href=\"/lab.css\">\u003cscript src=\"/lab.js\">\u003c/script>\u003cscript src=\"/os.js\">\u003c/script>\u003c/body>\u003c/html>\n"
+  const homeTitle = document.title
+  const trigger = document.getElementById('openAbout')
+  let frame, previous
+  function renderPage() {
+    if (location.pathname === '/about') {
+      if (frame) return
+      previous = document.activeElement
+      frame = document.createElement('iframe')
+      frame.title = 'About Vishu Das'
+      frame.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;background:white;z-index:100'
+      frame.onload = () => {
+        const doc = frame.contentDocument
+        if (!doc) return
+        document.title = doc.title || homeTitle
+        doc.addEventListener('click', event => {
+          const link = event.target.closest('a')
+          if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+          const path = link.getAttribute('href')
+          if(path==="/work"){event.preventDefault();location.assign(path);return}
+          if (path !== '/' && path !== '/#work') return
+          event.preventDefault()
+          history.pushState(null, '', path)
+          renderPage()
+          if (path === '/') window.scrollTo({top:0,behavior:'instant'})
+          else document.getElementById('work').scrollIntoView()
+        })
+      }
+      frame.srcdoc = aboutHTML
+      document.documentElement.style.overflow = 'hidden'
+      document.body.append(frame)
+      frame.focus()
+    } else if (frame) {
+      frame.remove()
+      frame = null
+      document.documentElement.style.overflow = ''
+      document.title = homeTitle
+      previous?.focus({preventScroll:true})
+    }
+  }
+  function openAbout() {
+    history.pushState(null, '', '/about')
+    renderPage()
+  }
+  trigger.addEventListener('click', event => {
+    if (!matchMedia('(max-width:700px)').matches || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    openAbout()
+  })
+  document.querySelector('.moreBio').addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    openAbout()
+  })
+  window.addEventListener('popstate', renderPage)
+})()
+</script>
+<script>
+const $=s=>document.querySelector(s),modal=$('dialog'),cursor=$('#cursor')
+const coin='<img class=coin src="coin.webp" alt="Zenvio coin">',cloud=n=>'<img class=cloud src="'+n+'.gif" alt="7 Seers mascot">',phone='<img class=phone src="app.webp" alt="Zenvio available balance and payment actions">',flower='<svg class=flower viewBox="0 0 200 200" aria-hidden=true>'+Array.from({length:16},(_,i)=>'<ellipse cx="100" cy="100" rx="96" ry="39" stroke="#3053ed" stroke-width="2" fill="none" transform="rotate('+11.25*i+' 100 100)"/>').join('')+'</svg>',chart='<div class=chart>Client overview<b>Compliance</b><div class=bars>'+[34,42,25,70,50,81,65,100].map(h=>'<i style="height:'+h+'%"></i>').join('')+'</div></div>'
+const tile=(x,c='')=>'<div class="tile '+c+'">'+x+'</div>'
+$('.strip .track').innerHTML=(tile(cloud(3),'lav')+tile(chart,'lime')+tile(phone,'blue')+tile(cloud(1))+tile(coin,'orange')+tile(flower)).repeat(2)
+// Smoothly change this carousel's speed without resetting its animation phase.
+{
+  const strip = $('.strip');
+  const track = strip.querySelector('.track');
+  let frame = 0;
+  let speed = 1;
+  function easeSpeed(target) {
+    cancelAnimationFrame(frame);
+    const motion = track.getAnimations().find(a => a.animationName === 'slide');
+    if (!motion || typeof motion.updatePlaybackRate !== 'function') return;
+    const from = speed;
+    const start = performance.now();
+    const tick = now => {
+      const t = Math.min(1, (now - start) / 400);
+      const eased = t * t * (3 - 2 * t);
+      speed = from + (target - from) * eased;
+      motion.updatePlaybackRate(speed);
+      if (t < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+  }
+  strip.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse' || event.pointerType === 'pen') easeSpeed(0.25);
+  });
+  strip.addEventListener('pointerleave', () => easeSpeed(1));
+}
+$('.loop .track').textContent='MOBILE APPS   WEB DESIGN   PROTOTYPING   DESIGN SYSTEMS   '.repeat(4)
+document.querySelectorAll('#projects .home-project').forEach(card=>{
+  const alt=card.querySelector('.home-cover-alternate');
+  function ready(){if(alt.naturalWidth)card.classList.add('cover-ready')}
+  alt.addEventListener('load',ready,{once:true});
+  if(alt.complete)ready();
+});
+
+function show(title,html){modal.innerHTML='<div class=bar>'+title+'<button autofocus onclick="modal.close()">Close</button></div>'+html;if(!modal.open)modal.showModal();modal.scrollTop=0;cursor.style.scale='0'}
+function contact(){show('Contact','<h3>Let’s talk.</h3><p><a href="mailto:vishuds065@gmail.com">vishuds065@gmail.com</a></p><button id=copy>Copy email</button>');$('#copy').onclick=async e=>{let b=e.currentTarget;try{await navigator.clipboard.writeText('vishuds065@gmail.com');b.textContent='Email copied'}catch{let r=document.createRange();r.selectNodeContents($('dialog a'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Email selected · Copy to clipboard'}}}
+document.onpointermove=e=>{cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px';cursor.style.scale='1';cursor.style.transform='translate(-50%,-50%) scale('+(e.target.closest('.work .tile')?1:0)+')'}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}));document.querySelectorAll('.reveal').forEach(el=>io.observe(el))
+function scrollState(){$('header').classList.toggle('down',scrollY>90)}
+onscroll=scrollState;scrollState()
+document.querySelectorAll('.kit button').forEach(btn=>{
+btn.onpointerenter=e=>{if(e.pointerType==='mouse')btn.classList.add('over')}
+btn.onpointerleave=()=>btn.classList.remove('over')
+btn.onclick=()=>{btn.classList.remove('over');btn.setAttribute('aria-pressed',btn.getAttribute('aria-pressed')!=='true')}
+})
+</script><dialog id=paper aria-label="Letter tree"></dialog><script src="/tree.js"></script><script src="/hero.js"></script><script src="/approach.js"></script><script src="/honors.js"></script></body></html>

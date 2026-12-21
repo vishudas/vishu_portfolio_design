@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 680">
+<defs>
+<pattern id="check" width="84" height="84" patternUnits="userSpaceOnUse"><rect width="84" height="84" fill="#fff6eb"/><path d="M0 0h42v42H0zM42 42h42v42H42z" fill="#171717"/></pattern>
+<clipPath id="deck"><rect x="153" y="184" width="1096" height="286" rx="143"/></clipPath>
+<g id="bolts" fill="#111" stroke="#eee" stroke-width="2"><circle cx="0" cy="0" r="6"/><circle cx="80" cy="0" r="6"/><circle cx="0" cy="54" r="6"/><circle cx="80" cy="54" r="6"/></g>
+</defs>
+<rect width="1440" height="680" fill="#e6eaff"/>
+<g transform="rotate(-9 700 330)">
+<rect x="153" y="203" width="1096" height="286" rx="143" fill="#17225b" opacity=".13"/>
+<rect x="153" y="191" width="1096" height="286" rx="143" fill="#aa663f"/>
+<g clip-path="url(#deck)"><rect width="1250" height="500" fill="url(#check)"/><path d="M460 150H940L870 500H390Z" fill="#ff5421"/>
+<g fill="#151515" font-family="Arial,sans-serif" font-weight="900" font-size="119" letter-spacing="-9" text-anchor="middle"><text x="685" y="316">SKATE</text><text x="660" y="423">SUPPLY</text></g></g>
+<use href="#bolts" x="308" y="300"/><use href="#bolts" x="1014" y="300"/>
+<path d="M1075 184h236M1075 470h236M1287 184v286" fill="none" stroke="#254cff" stroke-width="3"/>
+<path d="M1287 184l-9 22h18zM1287 470l-9-22h18z" fill="#254cff"/>
+<text transform="translate(1345 327) rotate(90)" font-family="Arial,sans-serif" font-weight="bold" font-size="48" text-anchor="middle" fill="#254cff">8.25″</text></g></svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540">
+ <rect width="720" height="540" fill="#ffdcbf"/><g font-family="Arial,sans-serif" fill="#171717"><text x="42" y="57" font-size="16" letter-spacing="3">02 / SKATE SUPPLY INDIA</text><text x="38" y="137" font-size="73" font-weight="bold" letter-spacing="-5">Deck only</text></g>
+ <ellipse cx="360" cy="450" rx="255" ry="7" opacity=".10"/>
+ <g transform="rotate(8 360 300)">
+ <path d="M60 264 Q110 293 171 293H549Q610 293 660 264" fill="none" stroke="#171717" stroke-width="23" stroke-linecap="round"/>
+ <path d="M60 268 Q110 297 171 297H549Q610 297 660 268" fill="none" stroke="#fa5626" stroke-width="9" stroke-linecap="round"/></g></svg>

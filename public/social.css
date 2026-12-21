@@ -1,0 +1,22 @@
+.socials{display:grid;grid-template-columns:repeat(3,max-content);gap:16px 12px;justify-items:start}
+.socials a{display:grid;place-items:center;width:clamp(50px,4.6vw,72px);aspect-ratio:1;border:1px solid #d6d6da;border-radius:50%;background:white;color:#141414;touch-action:manipulation}
+.socials svg{width:45%;height:auto;fill:currentColor}
+.socials a:is(:hover,:focus-visible,:active){color:white;background:#2456ed;border-color:#2456ed}
+.socials a:focus-visible{outline:2px solid #2456ed;outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){
+.socials a{transition:background .2s,color .2s,border-color .2s}
+.socials a:is(:hover,:focus-visible,:active){animation:jelly .72s both}
+.socials a:is(:hover,:focus-visible,:active) svg{animation:wiggle .64s both}
+@keyframes jelly{
+0%,100%{transform:none}
+18%{transform:translateY(3px) scale(1.19,.8)}
+39%{transform:translateY(-9px) scale(.82,1.22)}
+58%{transform:translateY(1px) scale(1.12,.91)}
+75%{transform:translateY(-3px) scale(.94,1.07)}
+89%{transform:scale(1.03,.98)}}
+@keyframes wiggle{25%{transform:rotate(-14deg)}52%{transform:rotate(10deg)}74%{transform:rotate(-4deg)}}
+}
+@media(max-width:520px){.socials{gap:7px}.socials a{width:44px}}
+#connect-title{grid-column:1/-1;font:500 clamp(17px,1.5vw,26px)/1.25 dm,Arial,sans-serif;letter-spacing:-.04em;margin:0}.socials a{height:clamp(50px,4.6vw,72px)}@media(max-width:520px){.socials a{height:44px}}@media(max-width:520px){.socials{row-gap:12px}}
+
+#connect-title{text-transform:none}

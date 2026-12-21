@@ -1,0 +1,19 @@
+.honor{position:relative;cursor:pointer}
+.honor:focus-visible{outline:2px solid #3457ff;outline-offset:-2px}
+.honor p{transition:translate .4s cubic-bezier(.2,.75,.25,1)}
+.honor.showArt p{translate:7px}
+.honor-preview{position:fixed;top:0;left:0;width:min(26vw,390px,45vh);aspect-ratio:4/3;z-index:5;pointer-events:none;transition:transform .22s cubic-bezier(.16,.7,.25,1)}
+.honor-preview img{position:absolute;inset:0;width:100%;border-radius:12px;box-shadow:0 16px 38px #12122426;opacity:0;transform:translateY(10px) scale(.95) rotate(0deg);transition:opacity .28s ease,transform .42s ease}
+.honor-preview img.visible{opacity:1;transform:scale(1) rotate(var(--lean));transition:opacity .42s ease,transform .6s cubic-bezier(.22,.68,.28,1)}
+.honor-inline{display:none}
+@media(max-width:700px),(hover:none){
+.honor-preview{display:none}
+.honor-inline{display:block;grid-column:1/-1;width:100%;max-width:400px;border-radius:10px;max-height:0;opacity:0;margin-bottom:-12px;object-fit:cover;transition:max-height .5s,opacity .36s,margin .5s}
+.showArt .honor-inline{max-height:320px;opacity:1;margin-bottom:0}
+.honor span:after{content:'+';font-size:20px;margin-left:8px}
+.honor.showArt span:after{content:'−'}
+}
+
+/* Award labels align with the original list layout. */
+.honor .award-label{min-width:0}
+@media(max-width:700px){.honor .award-label{grid-column:1/-1;font-size:14px}.honor .award-label small{margin:3px 0 0}.honor strong{font-size:clamp(15px,4vw,24px)}.honor p{font-size:clamp(21px,5.3vw,35px)}}

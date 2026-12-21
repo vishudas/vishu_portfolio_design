@@ -1,0 +1,27 @@
+.meadow{position:relative;background:linear-gradient(#f6f6ee,#f9f8f1 76%,#edeee0);border-radius:10px;overflow:hidden;padding:42px 0 16px;text-align:center}
+.treetop{display:grid;justify-items:center;gap:9px;padding:0 14px}.treetop p{font-size:clamp(32px,3.5vw,60px);letter-spacing:-.063em}.treetop span,.treefoot{color:#626354}
+.ink{display:inline-block;color:white;background:#20231c;border-radius:40px;padding:14px 24px;margin:12px 0;transition:background .2s}.ink:hover{background:#4b643c}.ink:disabled{opacity:.5;cursor:default}
+.arbor{position:relative;width:min(88%,1020px);margin:26px auto 0;aspect-ratio:100/55;container-type:inline-size}
+#canopy{width:100%;overflow:visible}.env{position:absolute;top:var(--y);left:var(--x);width:7.1%;transform-origin:50% 0;animation:sway var(--speed) ease-in-out infinite alternate;animation-delay:var(--delay);z-index:1;translate:-50% 0}.env svg{width:100%;overflow:visible;filter:drop-shadow(0 3px 2px #4729151a);transition:scale .27s;transform-origin:50% 0}.env:hover,.env:focus-visible{z-index:3;animation-play-state:paused}.env:is(:hover,:focus-visible) svg{scale:1.22}
+@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.env.just svg{animation:unfurl 1s both}@keyframes unfurl{0%{transform:translateY(-40px) rotateX(87deg) scale(.5);opacity:0}65%{transform:rotateX(-15deg) scale(1.25)}100%{transform:none}}
+.treefoot{display:flex;gap:20px;align-items:center;justify-content:center;font-size:14px;min-height:40px}.treefoot button{text-decoration:underline;text-underline-offset:4px;color:#222}
+#paper{background:#fffcf4;margin:auto;height:fit-content;max-height:92dvh;width:min(480px,94vw);border-radius:6px;padding:28px;text-align:left;box-shadow:0 18px 100px #261c112c}
+#paper[open]{animation:paperin .32s both}@keyframes paperin{from{transform:translateY(32px) rotate(-3deg);opacity:0}}
+#paper::backdrop{background:#171c1870;backdrop-filter:blur(5px)}
+#paper h3{font-size:36px;letter-spacing:-.06em;line-height:1.1;margin:26px 0 12px}
+#paper p{font-size:16px;letter-spacing:-.025em;line-height:1.5;color:#565344;margin:8px 0}
+#paper .message,#paper textarea{font:24px/36px Georgia,serif;letter-spacing:-.02em;padding:0;width:100%;white-space:pre-wrap;overflow-wrap:anywhere;margin:22px 0;background:repeating-linear-gradient(transparent 0 35px,#dfdac9 35px 36px);color:#232319}
+#paper input,#paper textarea{border:0;resize:vertical;border-radius:0}#paper input{font:inherit;width:100%;background:transparent;border-bottom:1px solid #bbb39c;padding:10px 0}#paper textarea{display:block;margin-bottom:8px}
+#paper .aside{display:flex;align-items:center;justify-content:space-between;font-size:14px;gap:12px}#paper .aside button{text-decoration:underline;text-underline-offset:4px}#paper .ink{margin-bottom:0}#paper .err{color:#a02e14}#paper .remove{color:#9e2b1c;margin-top:24px}
+#paper.folding{animation:fold .55s both;pointer-events:none}@keyframes fold{to{transform:perspective(700px) rotateX(80deg) scale(.25);opacity:0}}
+@media(max-width:700px){#treetitle{font-size:8.2vw}.meadow{padding:26px 0 10px}.arbor{margin:22px auto 8px;aspect-ratio:100/91}#canopy{height:100%}.env{width:10.8%}.env:after{content:'';position:absolute;inset:30% -3px -6px}#paper{padding:22px}.treefoot{gap:10px;font-size:13px;flex-wrap:wrap}}
+
+/* Dense tree: keep hanging envelopes and their hit areas separated. */
+#mail.dense-letters .env{width:5.8%;animation-name:swayDense}
+#mail.dense-letters .env:is(:hover,:focus-visible) svg{scale:1.15}
+@keyframes swayDense{from{transform:rotate(calc(var(--tilt,0deg) - 3deg))}to{transform:rotate(calc(var(--tilt,0deg) + 3deg))}}
+@media(max-width:700px){
+ #mail.dense-letters .env{width:8.6%}
+ #mail.dense-letters .env:after{inset:22% -3px -4px}
+}

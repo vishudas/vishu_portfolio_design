@@ -1,0 +1,13 @@
+@font-face{font-family:headline;src:url(/bold.ttf);font-weight:700;font-display:swap}
+#hero{margin:0 calc(-1 * var(--g));height:213svh;background:white}
+.stage{position:sticky;top:0;display:grid;place-items:center;height:100svh;overflow:hidden}
+.stage h1{font:700 min(8.3vw,14svh)/.965 headline,Arial,sans-serif;letter-spacing:-.071em;word-spacing:.048em;color:#080808;display:block;width:9.9em;white-space:nowrap;height:auto}
+.stage h1 span{display:block}
+.stage h1 span:not(:nth-child(2)){padding-left:1.58em}
+#slot{display:inline-block;width:2em;height:.745em;vertical-align:-.012em;margin:0 .055em;background:#a4caff url(/still.webp) center/cover}
+#film{position:absolute;display:block;object-fit:cover;pointer-events:none;background:#fff;visibility:hidden}
+.caption{position:absolute;bottom:18px;left:var(--g);right:var(--g);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:14px}
+.caption button{justify-self:end;padding:10px 0}.caption button:hover{text-decoration:underline}
+@media(max-width:700px){.stage h1{font-size:9.6vw;line-height:1.04;width:9.35em}.stage h1 span:not(:nth-child(2)){padding-left:.95em}.caption{font-size:13px}.caption span:first-child{display:none}.caption{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){#hero{height:100svh}}
+.stage .heroDots{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}

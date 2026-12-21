@@ -1,0 +1,75 @@
+@font-face{font-family:pen;src:url(/pen.ttf);font-display:swap}
+.method-heading,.phase,.transfer p,.transfer div:not(#review,#sent){display:flex;align-items:center;justify-content:space-between}
+.method-heading{margin-bottom:3vw;align-items:start}.method-heading span{font-size:14px;text-align:right}
+.scene:not([hidden]){position:absolute;inset:0;display:grid;place-items:center;animation:slidein .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes slidein{from{opacity:0;transform:translateY(15px)}}
+.memo,.wire,.transfer{box-shadow:1px 3px 4px #382b1710,0 14px 24px #382b1712}
+.memo{position:absolute;display:grid;place-content:center;text-align:center;font:5cqw/1 pen;letter-spacing:-.02em;width:28%;aspect-ratio:1;rotate:var(--angle);animation:lay .72s cubic-bezier(.16,1.4,.5,1) both}
+.backnote{padding-right:4%;font-size:4.5cqw;left:8%;top:21%;background:#b7d2ff;--angle:-14deg;color:#26385f}.side{right:9%;top:36%;background:#ffb899;--angle:12deg;animation-delay:.12s;color:#673729}
+.front{display:block;padding-top:10%;width:36%;font-size:5.8cqw;background:#ffea80;--angle:-5deg;animation-delay:.22s}
+.front i{position:absolute;top:-5%;left:30%;width:40%;height:13%;rotate:7deg;background:#f3e2c8c9;clip-path:polygon(0 0,100% 0,97% 25%,100% 54%,98% 75%,100% 100%,0 100%,2% 70%,0 40%,2% 26%)}
+.front em{font-style:normal;color:#234bd5}.front svg{width:54%;margin:-4% 0 0 45%}.scribble{position:absolute;width:19%;right:15%;top:14%}
+.idea path,.sketch path,#sent path{fill:none;stroke:#234bd5;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:400;animation:drawline 1.1s .52s both}
+@keyframes lay{from{opacity:0;transform:translateY(-40%) rotate(18deg) scale(.65)}}@keyframes drawline{from{stroke-dashoffset:400}}
+.transfer{width:48%;border-radius:3cqw;background:white;padding:3.5cqw;letter-spacing:-.05em;animation:lay .6s both}
+.transfer b{font-size:3cqw;font-weight:400}.transfer small{display:block;margin:3.1cqw 0 .6cqw;font-size:2cqw;color:#686868}.transfer div:not(#review,#sent){font-size:4.5cqw;letter-spacing:-.065em}.transfer span{font-size:2.2cqw;letter-spacing:-.03em}.transfer p{font-size:2.2cqw;letter-spacing:-.03em;margin:1.5cqw 0}.transfer hr{border:0;border-top:1px solid #ddd;margin:2cqw 0}.polish .transfer{rotate:-4deg}
+.transfer button{display:block;width:100%;background:#161616;color:white;text-align:center;border-radius:6cqw;padding:1.7cqw;margin-top:3cqw;font-size:max(14px,2.2cqw)}
+#sent{text-align:center}#sent p{justify-content:center}#sent svg{width:10cqw;margin:2cqw auto}#sent path{stroke:white;animation-delay:0s;stroke-dasharray:50}@keyframes tick{from{stroke-dashoffset:50}}#sent path{animation-name:tick}
+.method-heading{margin-bottom:2vw}
+.method-heading h2{font-size:min(6.8vw,11vh);line-height:1}
+.studio{--tone:#f5f3ec;position:relative;display:grid;grid-template-columns:40% 60%;align-items:center;isolation:isolate;background-color:var(--tone);border-radius:16px;overflow:hidden;transition:background-color .65s}
+.studio:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(#30291c28 1px,transparent 1.15px) 0 0/19px 19px;mask-image:linear-gradient(90deg,transparent 15%,black 60%);transform:translate(var(--mx,0),var(--my,0)) scale(1.05)}
+.brief{padding:2vw 0 2vw 4vw}
+.brief small{font:500 12px monospace;letter-spacing:.08em;text-transform:uppercase}
+.brief h3{font-size:min(5.3vw,9vh);letter-spacing:-.072em;line-height:.99;margin:1.5vw 0;max-width:11ch;text-wrap:balance}
+.brief p{font-size:clamp(16px,1.4vw,23px);max-width:32ch;line-height:1.4;letter-spacing:-.03em}
+.brief em{display:block;margin-top:2vw;color:#214ac5;font:clamp(24px,2.25vw,40px)/1 pen;rotate:-4deg;transform-origin:left}
+.canvas{position:relative;width:100%;container-type:inline-size;aspect-ratio:1.45;max-width:93vh;justify-self:center;overflow:clip}
+.steps{display:flex;gap:1vw;margin-top:1.45vw;counter-reset:step}
+.steps button{flex:1;position:relative;display:flex;align-items:center;gap:1vw;padding:1vw 0;border-top:2px solid #ddd;color:#747474;font-size:clamp(18px,2vw,38px);letter-spacing:-.055em;transition:color .3s}
+.steps button:before{counter-increment:step;content:'0' counter(step);font:12px monospace;letter-spacing:0}
+.steps button:after{content:'';position:absolute;top:-2px;left:0;right:0;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:none}
+.steps button:is(:hover,[aria-current=true]){color:black}
+.steps button:after{background:#171717;transform:scaleX(var(--fill,0))}
+.memo{cursor:grab;touch-action:pan-y;user-select:none;transition:scale .26s,box-shadow .25s;translate:var(--x,0) var(--y,0)}
+.memo:hover,.memo:focus-visible{scale:1.055;box-shadow:0 20px 30px #18140930}
+.memo:active{cursor:grabbing;scale:1.08}
+.memo[aria-pressed=true] span{font-size:4.5cqw}
+.scribble{pointer-events:none}
+.compare{width:72%;height:86%;position:relative;--split:50%}
+.compare>div:not(.divider){position:absolute;inset:0;display:grid;place-items:center}
+.compare .over{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.compare .under{clip-path:inset(0 0 0 var(--split))}
+.compare .transfer{width:70%;animation:none}
+.under .transfer{font-family:pen;border:2px solid;border-radius:7% 4% 6% 4%;background:#fffefa}
+.under hr{border-top:1px dashed}
+.under .transfer :is(small,p,span){font-size:2.5cqw}
+.divider{position:absolute;left:var(--split);width:2px;background:#2951e6;inset-block:0;display:grid;align-items:center;justify-content:center}
+.divider b{background:#2951e6;color:white;display:grid;place-items:center;width:max(36px,6cqw);aspect-ratio:1;border-radius:50%;font:24px Arial;box-shadow:0 6px 15px #2443a236}
+.compare input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.compare:focus-within .divider b{outline:2px solid black;outline-offset:3px}
+.transfer strong{font-weight:400;font-variant-numeric:tabular-nums}
+.polish .transfer{rotate:0deg;margin-bottom:10cqw}
+.adjust{display:flex;gap:2cqw;align-items:center;position:absolute;bottom:6%;font-size:max(13px,2cqw);background:white;padding:1cqw 2cqw;border-radius:99px}
+.adjust input{accent-color:#2455ef;width:27cqw;cursor:pointer;height:max(30px,4cqw)}
+#approach .burst{position:absolute;top:43%;left:50%;width:9px;height:15px;pointer-events:none}
+
+#approach{height:calc(100svh + max(150svh, 820px))}.method-pin{position:sticky;top:55px;min-height:calc(100svh - 55px);display:flex;justify-content:center;flex-direction:column}
+.method-heading{margin-bottom:min(2vw,3vh)}.steps{margin-top:min(1.45vw,2vh)}.steps button{padding:min(1vw,1.5vh) 0;font-size:min(2vw,4vh)}
+@media(max-width:900px) and (orientation:portrait), (max-width:600px){
+.studio{grid-template-columns:100%}.brief{padding:24px 6% 0}.brief h3{font-size:clamp(30px,7vw,52px);max-width:none;margin:12px 0}.brief p{max-width:45ch;min-height:4.2em}.brief em{font-size:23px;margin-top:14px;rotate:-2deg}
+.canvas{max-width:min(540px, max(260px, 122svh - 500px));aspect-ratio:1.22}.steps{gap:8px;margin:12px 0}.steps button{display:grid;gap:5px;font-size:17px;padding:12px 0}.method-heading{margin-bottom:18px}.method-heading h2{font-size:8vw}.method-heading span{font-size:12px}
+.transfer,.compare .transfer{width:65%;padding:4cqw}.transfer b{font-size:4.3cqw}.transfer :is(small,p,span),.under .transfer :is(small,p,span){font-size:3.3cqw}.transfer div:not(#review,#sent){font-size:6cqw}.transfer button{padding:3cqw}.compare{width:94%;height:94%}.polish .transfer{margin-bottom:14cqw}.adjust{bottom:3%}.adjust input{width:38cqw}.memo{scale:1.06}
+}
+@media(prefers-reduced-motion:reduce){#approach *{animation:none!important;transition:none!important}}
+
+#approach input{touch-action:pan-y}
+.method-heading span{display:flex;align-items:center;gap:9px}
+.method-heading span:after{content:'↓';font-size:22px;animation:scrollCue 1.6s ease-in-out infinite}
+@keyframes scrollCue{50%{transform:translateY(5px)}}
+@media(max-height:740px) and (orientation:portrait){
+.brief{padding-top:12px}.brief h3{font-size:28px;margin:6px 0}.brief p{font-size:14px}.brief em{margin-top:7px;font-size:20px}.method-heading{margin-bottom:10px}.steps button{padding:6px 0}.steps{margin:8px 0}
+}
+@media(max-height:520px) and (orientation:landscape){
+.method-heading{display:none}.brief{padding:6px 0 6px 2vw}.brief h3{font-size:6vh;margin:6px 0}.brief p{font-size:13px}.brief em{font-size:18px;margin-top:8px}.steps button{font-size:16px}.canvas{max-width:86svh}
+}

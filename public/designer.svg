@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900">
+<defs><linearGradient id="hood" x2="1" y2=".35"><stop stop-color="#fdad66"/><stop offset=".16" stop-color="#7253dd"/><stop offset="1" stop-color="#37268e"/></linearGradient><linearGradient id="hair" x2=".8" y2=".3"><stop stop-color="#a55549"/><stop offset=".26" stop-color="#38223e"/><stop offset="1" stop-color="#17152a"/></linearGradient></defs>
+<g stroke="#211930" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#d98255" d="M635 735l74-55q29-29 58-11l43 19q11 13-10 14l-32-9 31 19q7 16-16 12l-29-12 20 16q4 11-15 9l-32-7-60 48Z"/>
+<path fill="url(#hood)" d="M117 913Q90 636 260 568L428 545Q542 559 585 667L610 722L678 688Q734 710 728 767Q659 845 551 861L574 920Z"/>
+<path fill="#da835a" d="M299 455v117q118 71 157 1l-8-57q79 9 88-63l7-41 20-11-26-46-7-75-166-52Z"/>
+<path fill="#ac5344" stroke="none" d="M349 479l99 35 5 35Z"/>
+<path d="M269 476Q170 414 190 313Q151 277 199 246Q169 184 254 192Q250 132 326 154Q356 102 412 151Q468 107 492 176Q572 146 571 217Q610 254 539 307L496 297L479 391Q439 367 436 429L405 493L382 474L350 511L322 482L289 511Z" fill="url(#hair)"/>
+<path d="M218 238Q208 209 265 216Q256 173 316 181M215 278Q181 273 217 255" fill="none" stroke="#ffb976" stroke-width="10"/>
+<path d="M494 352l63-6-6 36q-19 17-33-1l-6-26M490 352l-40 12" fill="#ffffff33"/>
+<circle cx="532" cy="363" r="5" fill="#24192d"/>
+<path d="M252 410C171 117 469 94 447 366" stroke-width="38" fill="none"/>
+<path d="M248 323C222 169 386 131 426 240" stroke="#8b759b" stroke-width="8" fill="none"/>
+<ellipse cx="451" cy="395" rx="55" ry="79" fill="#252238"/>
+<ellipse cx="429" cy="393" rx="55" ry="73" fill="#544e73"/>
+<ellipse cx="429" cy="393" rx="41" ry="59" fill="#302a4b" stroke="#b2a0ff" stroke-width="5"/>
+<path fill="#b8affa" stroke="none" d="M432 361l-19 35h14l-5 27 23-35h-17Z"/>
+<path d="M202 604Q161 564 216 509Q238 491 312 529L437 555Q474 541 492 618Q363 713 202 604Z" fill="url(#hood)"/>
+<path d="M247 546Q285 581 411 592M566 766l26-31m-29 55 59-53" stroke="#2d206a" fill="none"/>
+<path d="M47 930L25 713Q19 636 107 634L408 650Q495 656 514 745L537 938Z" fill="#29253f"/>
+<path d="M45 899L32 718Q28 644 111 644L403 662Q460 668 480 718" fill="none" stroke="#675573" stroke-width="10"/>
+<path d="M94 916l-13-162q-4-61 60-56l234 15q51 4 57 63l17 157" fill="#211d34"/>
+</g></svg>

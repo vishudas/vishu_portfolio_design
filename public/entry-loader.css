@@ -1,0 +1,26 @@
+/* Full-screen, original handwritten portfolio introduction. */
+html.folio-loading{overflow:hidden!important}
+html.folio-loading:not(.folio-loader-ready)::before{content:"";position:fixed;inset:0;background:#f7f4ed;z-index:2147483646}
+@font-face{font-family:folio-entry-bold;src:url('/bold.ttf') format('truetype');font-display:swap}
+#folio-entry-loader{position:fixed;inset:0;z-index:2147483647;background:#f7f4ed;color:#2456ed;display:grid;place-items:center;overflow:hidden;isolation:isolate;pointer-events:auto;letter-spacing:0;will-change:transform}
+#folio-entry-loader .folio-loader-lockup{position:relative;width:clamp(180px,21vw,330px);display:flex;flex-direction:column;align-items:center;gap:0;transform:translateY(-1vh)}
+#folio-entry-loader .folio-signature{width:78%;height:auto;display:block;overflow:visible}
+#folio-entry-loader .folio-signature path{fill:none;stroke:currentColor;stroke-width:4.9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:folio-write var(--duration,.32s) var(--delay,0s) cubic-bezier(.35,.08,.44,1) forwards}
+#folio-entry-loader .folio-signature .folio-flourish{stroke-width:3.2;stroke-dasharray:.22 1;stroke-dashoffset:.22;opacity:0;animation:folio-flick .82s .12s ease-in-out both}
+#folio-entry-loader .folio-portfolio{display:block;width:100%;overflow:hidden;text-align:center;font-family:folio-entry-bold,Arial,Helvetica,sans-serif;font-size:clamp(35px,4.1vw,68px);font-weight:700;line-height:.99;letter-spacing:-.085em;padding:0 .05em .1em}
+#folio-entry-loader .folio-portfolio span{display:inline-block;transform:translateY(115%) rotate(6deg);opacity:0;animation:folio-letter .5s calc(1.64s + var(--i)*.035s) cubic-bezier(.2,.85,.22,1) forwards}
+#folio-entry-loader .folio-curtain{position:absolute;inset:0;background:#2456ed;transform:translateY(110%);border-radius:50% 50% 0 0 / 12% 12% 0 0;will-change:transform,border-radius;pointer-events:none}
+#folio-entry-loader.folio-loader-leave{animation:folio-exit 1.06s cubic-bezier(.76,0,.24,1) forwards;pointer-events:none}
+#folio-entry-loader.folio-loader-leave .folio-curtain{animation:folio-cover .49s cubic-bezier(.64,0,.23,1) forwards}
+html.folio-loading:not(.folio-entry-revealing) #hero .stage h1>span{opacity:0;transform:translateY(30px)}
+html.folio-entry-revealing #hero .stage h1>span{animation:folio-hero-in .72s calc(.62s + var(--line,0)*.08s) cubic-bezier(.18,1,.3,1) both}
+html.folio-entry-revealing #hero .stage h1>span:nth-child(2){--line:1}
+html.folio-entry-revealing #hero .stage h1>span:nth-child(3){--line:2}
+html.folio-entry-revealing #hero .stage h1>span:nth-child(4){--line:3}
+@keyframes folio-write{to{stroke-dashoffset:0}}
+@keyframes folio-flick{0%{stroke-dashoffset:.22;opacity:0}15%{opacity:1}75%{opacity:1}100%{stroke-dashoffset:-1;opacity:0}}
+@keyframes folio-letter{to{transform:translateY(0) rotate(0deg);opacity:1}}
+@keyframes folio-cover{to{transform:translateY(0);border-radius:0}}
+@keyframes folio-exit{0%,44%{transform:translateY(0)}100%{transform:translateY(-101%)}}
+@keyframes folio-hero-in{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#folio-entry-loader{display:none!important}html.folio-loading{overflow:visible!important}html.folio-loading::before{display:none}html.folio-loading #hero .stage h1>span{opacity:1;transform:none;animation:none}}

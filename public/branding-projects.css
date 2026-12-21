@@ -1,0 +1,8 @@
+/* The same editorial branding system as Skate Supply India, with project-specific art direction. */
+.brand-project .visual-gallery{align-items:start}.brand-project .visual{min-width:0;background:var(--project-plate,#e9e6dd)}
+.brand-project .visual img{object-fit:contain;width:100%;height:100%}.brand-project .visual.photo img{object-fit:cover}
+.brand-project .motion{background:#171717}.brand-project .motion figcaption{color:#ddd}
+.brand-huion{--project-plate:#14171b}.brand-huion .hero-image{object-position:50% 55%}
+.brand-skyline{--project-plate:#d5c4ad}.brand-skyline .hero-image{object-position:50% 56%}.brand-skyline .cover-hero::after{background:linear-gradient(0deg,rgba(0,0,0,.65),transparent 65%)}
+.brand-fitnova{--project-plate:#151719}.brand-fitnova .hero-image{object-position:50% 62%}.brand-fitnova .visual.photo img{object-position:50% 57%}
+@media(max-width:800px){.brand-project .cover-hero h1{max-width:92%}.brand-huion .hero-image{object-position:55% 50%}.brand-fitnova .hero-image{object-position:50% 55%}}

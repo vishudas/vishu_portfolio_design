@@ -1,0 +1,23 @@
+#insights-title{text-align:left;white-space:nowrap}
+#insights .line{margin-bottom:clamp(32px,3vw,70px)}
+@media(max-width:700px){#insights .line{grid-template-columns:1fr auto}#insights .line:after{display:none}#insights .line span{grid-column:2}}
+.insight-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);align-items:start}
+.insight-list article{border-radius:clamp(16px,1.6vw,30px);overflow:hidden;transition-delay:var(--delay);box-shadow:inset 0 0 0 1px #e8e8e8;background:white}
+.insight-list svg{width:100%}
+.insight-list g,.insight-list path{transform-box:fill-box;transform-origin:center;transition:transform .65s cubic-bezier(.2,.75,.18,1.2)}
+.insight-list article:is(:hover,:focus-within):first-child g{transform:rotate(90deg) scale(1.16)}
+.insight-list article:nth-child(2):is(:hover,:focus-within) path:first-child{transform:translateY(-7px)}
+.insight-list article:nth-child(2):is(:hover,:focus-within) path:last-child{transform:translateY(7px)}
+.insight-list article:last-child:is(:hover,:focus-within) g{transform:rotate(180deg)}
+.insight-copy{display:flex;flex-direction:column;padding:clamp(26px,3.6vw,62px) clamp(20px,2.6vw,47px) clamp(24px,2.7vw,46px);min-height:clamp(298px,23vw,415px)}
+.insight-copy h3{font:700 clamp(21px,1.68vw,32px)/1.12 headline,Arial,sans-serif;letter-spacing:-.035em;text-wrap:pretty}
+.insight-copy p{margin:20px 0;font-size:clamp(16px,1.34vw,24px);line-height:1.48;letter-spacing:-.025em}
+.insight-copy details{margin-top:auto}
+.insight-copy summary{cursor:pointer;display:flex;align-items:center;gap:10px;list-style:none;font-size:clamp(16px,1.22vw,22px);width:fit-content;min-height:40px}
+.insight-copy summary::-webkit-details-marker{display:none}
+.insight-copy summary:after{content:'↗';font-size:1.25em;transition:transform .3s}
+.insight-copy details[open] summary:after{transform:rotate(-90deg)}
+.insight-copy details:not([open]) span:last-child,.insight-copy details[open] span:first-child{display:none}
+.insight-copy details p{animation:slidein .4s both;margin:10px 0 0}
+@media(max-width:1040px){.insight-list{gap:2vw}}
+@media(max-width:760px){.insight-list{grid-template-columns:1fr;gap:26px}.insight-copy{min-height:0;padding:26px}.insight-list article{transition-delay:0s}}

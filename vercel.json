@@ -1,0 +1,60 @@
+{
+  "framework": null,
+  "outputDirectory": "public",
+  "buildCommand": null,
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/work",
+      "destination": "/work/index.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/about/index.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact/index.html"
+    },
+    {
+      "source": "/work/skyline",
+      "destination": "/work/skyline/index.html"
+    },
+    {
+      "source": "/work/7-seers",
+      "destination": "/work/7-seers/index.html"
+    },
+    {
+      "source": "/work/skate-supply-india",
+      "destination": "/work/skate-supply-india/index.html"
+    },
+    {
+      "source": "/work/fitnova",
+      "destination": "/work/fitnova/index.html"
+    },
+    {
+      "source": "/work/ca-management",
+      "destination": "/work/ca-management/index.html"
+    },
+    {
+      "source": "/work/huion",
+      "destination": "/work/huion/index.html"
+    },
+    {
+      "source": "/work/branding/skyline",
+      "destination": "/work/branding/skyline/index.html"
+    },
+    {
+      "source": "/work/branding/skate-supply-india",
+      "destination": "/work/branding/skate-supply-india/index.html"
+    },
+    {
+      "source": "/work/branding/fitnova",
+      "destination": "/work/branding/fitnova/index.html"
+    },
+    {
+      "source": "/work/branding/huion",
+      "destination": "/work/branding/huion/index.html"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+#os .strike{background:#ffda59}
+#os .storm{position:absolute;inset:0;pointer-events:none;z-index:4}
+#os .storm svg{filter:drop-shadow(0 0 8px #f3e7ff)}
+#os .storm .puff{width:27px;background:radial-gradient(#534965,#71688088 65%,transparent)}
+@media(max-width:510px){#os .visits{display:none}#os .strike{margin-left:auto}}
+#os .window.studioApp{width:min(90vw,1200px);max-width:none;height:88dvh;max-height:none;background:#f3f3f3;border:1px solid #ccc;box-shadow:0 20px 70px #15113544;color:#222}
+#os .studioApp[open]{display:flex;flex-direction:column}
+#os .studioApp .strip{background:#fff;border-bottom:1px solid #ddd;padding:7px 14px}
+#os .studioApp strong{font:700 15px dm;letter-spacing:-.03em}
+#os .studioApp strong:before{content:'✿';color:#884af9;margin-right:9px}
+#os .studioApp strong:after{content:'   /   Drafts   /   Untitled';white-space:pre;font-weight:400;color:#767676}
+#os .studioApp .key{border:0;box-shadow:none;background:#eee}
+#os .studioApp .content{padding:0;display:grid;grid-template-columns:168px 1fr 178px;grid-template-rows:minmax(0,1fr) auto;flex:1;min-height:0;font:13px dm;user-select:none}
+#os .side{background:white;overflow:auto;padding:16px 12px}
+#os .side h4{margin:0 0 14px}
+#os .side hr{border:0;border-top:1px solid #eee;margin:16px -12px}
+#os .side button,#os .side label{display:flex;align-items:center;gap:8px;margin:5px 0;padding:8px;width:100%;border-radius:6px}
+#os .side button:hover,#os .side button.on{background:#e3f2ff}
+#os .side input{max-width:95px;min-width:0;margin-left:auto;accent-color:#157cfa}
+#os .side input[type=color]{width:38px;height:27px;border:none;padding:0;background:white}
+#os .workpad{min-width:0;min-height:0;display:grid;place-items:center;position:relative;container-type:size;background:radial-gradient(#d5d5d5 .8px,transparent 1px) 0 0/16px 16px}
+#os .sheet{width:min(92cqw,105cqh);aspect-ratio:4/3;box-shadow:0 1px 6px #2221;background:white;touch-action:none;cursor:crosshair;overflow:hidden;margin-bottom:36px}
+#os .labtools{position:absolute;bottom:14px;max-width:98%;display:flex;flex-wrap:wrap;justify-content:center;background:white;box-shadow:0 3px 18px #0002;border-radius:12px;padding:5px;gap:2px}
+#os .labtools button{padding:9px 11px;border-radius:7px;font-weight:600}
+#os .labtools button:hover{background:#ededed}
+#os .labtools button.on,#os .side .saveArt{background:#147df5;color:white;justify-content:center}
+#os .workpad small{position:absolute;top:9px;color:#555;font-size:12px;text-align:center}
+#os .side input[type=text]{max-width:100%;width:100%;padding:8px;border:1px solid #ddd;border-radius:5px}
+#os .swatches{display:flex;flex-wrap:wrap;gap:5px}
+#os .swatches button{width:23px;height:23px;margin:0;border-radius:50%;border:1px solid #0001}
+@media(max-width:950px){#os .studioApp .content{grid-template-columns:1fr 165px}#os .layerSide{display:none}}
+@media(max-width:660px){#os .studioApp .content{grid-template-columns:1fr;grid-template-rows:minmax(295px,1fr) auto auto;overflow:auto}#os .props{display:flex;flex-wrap:wrap;gap:3px;max-height:28dvh;padding:6px}#os .props :is(button,label){width:auto;padding:5px;margin:0}#os .props :is(h4,hr){display:none}#os .props .swatches button{width:20px;height:20px}#os .labtools button{padding:6px}#os .sheet{width:min(95cqw,95cqh);margin-bottom:48px}}
+#os .window.mind{width:min(94vw,575px)}
+#os .mind .content{padding:22px;font-size:15px}
+#os .mind .content h2{font-size:28px;margin:0}
+#os .chatbox{border:2px solid;border-radius:14px;margin-top:20px;overflow:hidden;background:#fff}
+#os .chatbox form,#os .chathead,#os .suggest{display:flex;align-items:center;gap:7px;padding:10px 12px}
+#os .chathead{background:#dfd8ff;border-bottom:2px solid}
+#os .chathead small{margin-left:auto}
+#os .talk{padding:12px;max-height:25dvh;overflow:auto;overscroll-behavior:contain}
+#os .talk p{padding:9px 13px;border-radius:14px 14px 14px 3px;background:#f2f0fa;width:fit-content;max-width:90%;margin:6px 0;overflow-wrap:anywhere}
+#os .talk .visitor{margin-left:auto;background:#4737b8;color:white;border-radius:14px 14px 3px 14px}
+#os .suggest{flex-wrap:wrap;padding-top:0}
+#os .suggest button{border:1px solid #d5cfeb;border-radius:20px;padding:5px 9px;font-size:13px}
+#os .suggest button:hover{background:#f3edff}
+#os .chatbox form{border-top:1px solid #ddd}
+#os .chatbox input{flex:1;min-width:0;font:16px dm;border:0;padding:6px}
+#os .chatbox form button{background:#4637b6;color:white;border-radius:9px;padding:8px 14px}
+#os .gallery{grid-column:1/-1;background:white;border-top:1px solid #ddd;padding:10px 16px}
+#os .artHead,#os .tries,#os .artLayers>div{display:flex;align-items:center;gap:8px}
+#os .artHead b{font-size:16px;letter-spacing:-.04em}
+#os .artHead span{color:#64656a;font-size:12px}
+#os .artHead .artStatus{margin-right:auto;color:#17734e}
+#os .saveArt{padding:8px 22px;background:#1579ee;border-radius:8px;color:white;font-weight:600}
+#os .saveArt:hover{background:#0055be}
+#os .tries{gap:12px;height:clamp(60px,10vh,92px);overflow:auto;color:#777}
+#os .tries button{flex:none;aspect-ratio:4/3;height:87%;border:1px solid #ddd;overflow:hidden;border-radius:7px}
+#os .tries button:hover{border-color:#127af0;box-shadow:0 0 0 1px #127af0}
+#os .tries svg{display:block;width:100%}
+#os .artLayers>div{gap:2px}
+#os .artLayers button{margin:2px 0;padding:7px 5px}
+#os .artLayers .trash{width:26px;flex:none;color:#818188}
+#os .artLayers .trash:hover{color:#d22940;background:#ffe7eb}
+#os .shapeMenu{position:absolute;bottom:calc(100% + 8px);width:165px;left:0;background:white;border-radius:10px;box-shadow:0 4px 20px #17233c30;padding:5px;max-height:70cqh;overflow:auto}
+#os .shapeMenu button{display:block;width:100%;text-align:left}
+#os .shapeMenu button.on{background:#e0eeff;color:#0555b8}
+#os .side button,#os .side label{margin:2px 0;padding-block:6px}
+#os .side hr{margin:10px -12px}
+#os .side h4{margin-bottom:6px}
+@media(max-width:660px){#os .window.studioApp{width:96vw;height:94dvh}#os .gallery{padding:7px}#os .artHead{flex-wrap:wrap}#os .artHead span:not(.artStatus){order:4;width:100%}#os .saveArt{padding:7px 13px}#os .tries{height:64px}#os .artStatus{max-width:35%}#os .props{max-height:25vh}}

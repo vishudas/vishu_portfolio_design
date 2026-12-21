@@ -1,0 +1,41 @@
+#studio{height:350svh;border:0;padding:0}
+.viewport{height:calc(100svh - 52px);position:sticky;top:49px;isolation:isolate;overflow:hidden;border-radius:16px;background:#201c30}
+.room{position:absolute;top:50%;left:50%;background:url(/room.svg) center/100% 100%;transform-origin:0 0;aspect-ratio:1.6;will-change:transform}
+.guy{position:absolute;inset:0;width:100%;pointer-events:none;transform-origin:30% 100%}
+.monitor{position:absolute;left:41.32%;top:27.22%;width:40%;height:36%;display:grid;grid-template-columns:19% 62% 19%;grid-template-rows:11% 89%;color:#ddd;letter-spacing:0;background:#29292c;container-type:inline-size;overflow:hidden;--ink:#5545ed;--sheet:#ffafda}
+.bar{grid-column:1/-1;display:flex;align-items:center;gap:1cqw;padding:0 1.5cqw;font-size:1.65cqw;border-bottom:1px solid #454548}
+.bar svg{width:1.9cqw}.bar span{margin:auto}.bar b{background:#df6843;border-radius:50%;padding:.55cqw}
+.layers,.properties{padding:2cqw 1.15cqw;font-size:1.43cqw;line-height:2.6;white-space:nowrap}
+.properties hr{border:0;border-top:1px solid #464649}.properties i{display:inline-block;background:var(--ink);width:1.5cqw;height:1.5cqw}
+.board{position:relative;background:#171719;display:grid;place-items:center;overflow:hidden}
+.poster-art{background:var(--sheet);color:var(--ink);position:relative;display:grid;place-items:center;width:34cqw;height:43cqw;outline:1px solid #2cabff;transition:background .4s,color .4s}
+.poster-art span{font:700 8cqw/.94 dm,sans-serif;letter-spacing:-.09em}.poster-art small{font-size:1.25cqw;color:#191928}
+.poster-art svg{width:26cqw;fill:var(--ink);overflow:visible;animation:resizeArt 5s infinite}
+.petals{transform-origin:center;animation:turn 20s linear infinite}
+.pointer{position:absolute;background:#168af0;color:white;font-size:1.7cqw;padding:.5cqw 1cqw;border-radius:.6cqw;left:70%;top:76%;animation:drawing 5s infinite}
+.pointer:before{content:'';position:absolute;left:-2.7cqw;top:-3cqw;width:3.4cqw;height:4cqw;background:#168af0;clip-path:polygon(0 0,100% 62%,58% 66%,35% 100%)}
+@keyframes drawing{0%,100%{translate:4cqw -23cqw}24%,80%{translate:0 0}48%,60%{translate:-5cqw -5cqw}}
+@keyframes resizeArt{0%,24%,80%,100%{scale:1}48%,60%{scale:.63;rotate:-22deg}}
+.hint,.gate,.editbar{position:absolute;left:50%;translate:-50% 0;bottom:5%;display:flex;white-space:nowrap;align-items:center;transition:opacity .32s,transform .45s;gap:8px}
+.hint,.gate button,.editbar button{padding:15px 24px;border-radius:50px;background:white;font-size:clamp(15px,1.3vw,23px)}
+.gate,.editbar{background:#16151de8;border-radius:44px;padding:6px}
+.viewport [inert]{opacity:0;pointer-events:none;transform:translateY(20px)}
+.viewport button{transition:background .25s,scale .25s}
+.viewport button:hover{scale:1.035;background:#ddceff}
+.viewport .leave{color:white;background:transparent}
+.viewport .leave:hover{background:#43404d}
+.editing .pointer{display:none}.editing .poster-art svg{animation:none}
+.editing .poster-art{outline:0}
+.editing .poster-art span{animation:enter .36s}
+@media(max-aspect-ratio:4/5){
+.viewport{height:min(72svh,115vw);top:calc(50svh - min(36svh,57.5vw) + 20px)}
+#studio{height:280svh}
+.gate button,.editbar button,.hint{font-size:14px;padding:12px 14px}.editbar{gap:2px}.editbar button{padding:12px 9px}
+}
+@media(max-height:500px){.gate button,.editbar button,.hint{padding:9px 14px;font-size:14px}.gate,.editbar,.hint{bottom:2%}}
+
+/* Keep the entry control above the animated room at every scroll position. */
+.gate,.editbar{z-index:3;max-width:calc(100% - 24px)}
+.gate button{flex-shrink:0}
+.hint{top:5%;bottom:auto;z-index:2;pointer-events:none}
+@media(max-width:360px){.gate button{padding:10px 13px;font-size:13px}}

@@ -1,0 +1,38 @@
+.fitnova{--brand:#cdff26;--wash:#222620}
+.ca-management{--brand:#026549;--wash:#e1f0eb}
+body[class="7-seers"]{--brand:#6b2fd6;--wash:#f0ebff}
+.wide img{object-position:center 54%}
+.campaign figure{aspect-ratio:auto}.campaign img{height:auto}
+.mascots{display:flex;justify-content:space-evenly;background:#f2efff;padding:6vw 0}
+.mascots img{width:25%;height:auto;object-fit:contain}
+.pathway{background:var(--wash);margin:0}
+.pathway span{color:var(--brand)}
+.fitnova .pathway,.fitnova .sandbox{color:white}
+.sandbox{background:var(--wash);padding:clamp(24px,5vw,94px);text-align:center}
+.sandbox small{color:inherit;opacity:.76}
+.sandbox h3{font:400 clamp(27px,3.5vw,67px) Georgia;letter-spacing:-.05em;margin:14px auto 36px}
+#tryout{display:grid;grid-template-columns:1.12fr 1fr;max-width:970px;margin:auto;text-align:left;color:#191920;background:white;border-radius:24px;overflow:hidden;font-size:clamp(15px,1.2vw,20px);line-height:1.45}
+#tryout button{font:inherit;color:inherit;cursor:pointer;border:0;background:transparent;padding:15px;border-radius:12px}
+#tryout button:focus-visible{outline:2px solid #3274ed;outline-offset:-3px}
+.queue,.info{padding:clamp(18px,3vw,42px);display:flex;flex-direction:column;gap:14px;justify-content:center}
+.queue{border-right:1px solid #eee}
+.queue>b,.info>b{font-size:1.35em;letter-spacing:-.04em}
+.queue button{display:flex;justify-content:space-between;text-align:left;align-items:center;gap:10px}
+#tryout .queue button:is(:hover,[aria-pressed=true]){background:var(--wash)}
+#tryout em{display:block;font-style:normal;color:#63636e;font-size:.88em;line-height:1.8}
+#tryout strong{font-size:.85em;color:var(--brand)}
+#tryout .info button:first-of-type:not(:last-child),#tryout .device button:first-of-type{background:var(--brand);color:white}
+#tryout .info button:last-child{border:1px solid #ddd}
+.fitnova #tryout{display:block;max-width:335px;background:#10120f;color:white;border:5px solid #41443e;border-radius:35px}
+.device{display:grid;gap:18px;padding:26px 20px;text-align:center}
+.device b{color:var(--brand);letter-spacing:-.045em;font-size:22px}
+.device progress{width:100%;accent-color:var(--brand);height:10px}
+.lift{background:linear-gradient(transparent,#000b),url('/pairs/7.webp') center 42%/cover;padding:140px 0 15px;font-size:26px;border-radius:16px}
+#tryout .device button:first-of-type{color:#131313;font-weight:bold}
+#tryout button:disabled{opacity:.45;cursor:default}
+@media(max-width:800px){#tryout{grid-template-columns:1fr}.sandbox{padding:32px 12px}.queue,.info{gap:9px;padding:14px}.queue{border-bottom:1px solid #eee}#tryout button{padding:11px}}
+.case-visual img{height:auto}
+.case-visual+.sandbox{margin-top:2vw}
+@media(prefers-reduced-motion:no-preference){
+@supports(animation-timeline:view()){.case-visual{animation:enter linear both;animation-timeline:view();animation-range:entry 0% entry 30%}}
+}
