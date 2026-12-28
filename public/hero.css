@@ -1,6 +1,6 @@
 @font-face{font-family:headline;src:url(/bold.ttf);font-weight:700;font-display:swap}
-#hero{margin:0 calc(-1 * var(--g));height:213svh;background:white}
-.stage{position:sticky;top:0;display:grid;place-items:center;height:100svh;overflow:hidden}
+#hero{margin:0 calc(-1 * var(--g));height:213svh;height:213dvh;background:white}
+.stage{position:sticky;top:0;display:grid;place-items:center;height:100svh;height:100dvh;overflow:hidden}
 .stage h1{font:700 min(8.3vw,14svh)/.965 headline,Arial,sans-serif;letter-spacing:-.071em;word-spacing:.048em;color:#080808;display:block;width:9.9em;white-space:nowrap;height:auto}
 .stage h1 span{display:block}
 .stage h1 span:not(:nth-child(2)){padding-left:1.58em}
@@ -19,12 +19,13 @@
  .soundCircle:active .soundBadge{scale:.94}
 }
 @media(hover:none),(pointer:coarse),(max-width:700px){
- .soundCircle .soundBadge{left:50%!important;top:calc(100% + 8px)!important;translate:-50% 0;opacity:1;scale:1;flex-direction:row;width:max-content;aspect-ratio:auto;height:44px;padding:0 17px;border-radius:30px;color:white;background:#141414;box-shadow:none;gap:8px}
+ .soundCircle .soundBadge{left:50%!important;top:auto!important;bottom:calc(74px + env(safe-area-inset-bottom,0px));translate:-50% 0;opacity:1;scale:1;flex-direction:row;width:max-content;aspect-ratio:auto;height:44px;padding:0 17px;border-radius:30px;color:white;background:#141414;box-shadow:none;gap:8px}
  .soundCircle:active .soundBadge{scale:.96}
  .soundCircle[aria-pressed=true] .soundBadge{background:#2456ed}
 }
 @media(max-height:480px){
  .stage .caption{bottom:8px}
+ .soundCircle .soundBadge{bottom:8px}
  .stage h1{font-size:min(9.6vw,13svh)!important}
 }
 @media(prefers-reduced-motion:reduce){.soundBadge{transition:none}}
@@ -34,3 +35,6 @@
 @media(max-width:700px){.stage h1{font-size:9.6vw;line-height:1.04;width:9.35em}.stage h1 span:not(:nth-child(2)){padding-left:.95em}.caption{font-size:13px}.caption span:first-child{display:none}.caption{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){#hero{height:190svh}}
 .stage .heroDots{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+
+.stage .caption button.over-video{background:#141414d9;color:#fff;border-radius:24px;padding:0 15px}
+@media(max-height:480px) and (max-width:520px){.soundCircle .soundBadge{left:12px!important;translate:0 0}}

@@ -96,7 +96,7 @@ document.addEventListener('visibilitychange',playback)
 function paint(){
  const scroll=-hero.getBoundingClientRect().top/H
  const goal=reduced.matches?Number(scroll>.45):Math.max(0,Math.min(1,scroll))
- progress=reduced.matches?1:progress+(goal-progress)*.19
+ progress=reduced.matches?goal:progress+(goal-progress)*.19
  if(Math.abs(goal-progress)<.0005)progress=goal
  if(!paused)queueDots()
  const p=progress, t=p*p*(3-2*p)
@@ -105,22 +105,19 @@ function paint(){
  // Use the slot's actual painted rectangle, including the entrance transform.
  // This keeps the inline video aligned even while the heading is revealing.
  const box=stage.getBoundingClientRect(),start=slot.getBoundingClientRect()
- const x=start.left-box.left,y=start.top-box.top+.46*H*p,w=start.width,h=start.height
+ const x=start.left-box.left,y=start.top-box.top,w=start.width,h=start.height
  const lineOpacity=Number(getComputedStyle(videoLine).opacity)
  slot.style.background='none'
- // Expand toward a 16:9 frame between the fixed nav and playback controls.
- const top=62, bottom=touch.matches&&H>480?112:64
- const targetW=Math.min(W,Math.max(80,H-top-bottom)*16/9)
- const targetH=targetW*9/16
- const fw=w+(targetW-w)*t,fh=h+(targetH-h)*t
- const fx=x*(1-t)+(W-targetW)*t/2
- const fy=y*(1-t)+(top+(H-top-bottom-targetH)/2)*t
+ // Expand the video and its sound target to the entire sticky stage.
+ const fw=w+(W-w)*t,fh=h+(H-h)*t
+ const fx=x*(1-t),fy=y*(1-t)
  const rect={left:fx+'px',top:fy+'px',width:fw+'px',height:fh+'px'}
  Object.assign(film.style,rect,{visibility:'visible',opacity:Math.max(t,lineOpacity)})
  Object.assign(soundWrap.style,rect)
  const expanded=t>.55
  if(!expanded&&!film.muted)film.muted=true
  soundWrap.classList.toggle('is-on',expanded)
+ control.classList.toggle('over-video',expanded)
  caption.firstElementChild.style.opacity=caption.children[1].style.opacity=Math.max(0,1-3*p)
  const entering=root.classList.contains('folio-loading')||videoLine.getAnimations().some(a=>a.pending||a.playState==='running')
  frame=p!==goal||entering?requestAnimationFrame(paint):0
