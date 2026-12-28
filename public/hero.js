@@ -1,7 +1,9 @@
 ;(()=>{
 const hero=document.querySelector('#hero'),stage=hero.firstElementChild,film=document.querySelector('#film'),slot=document.querySelector('#slot'),title=stage.querySelector('h1'),caption=stage.querySelector('.caption'),control=document.querySelector('#playback')
+const soundWrap=document.querySelector('#soundWrap'),soundToggle=document.querySelector('#soundToggle')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 let paused=reduced.matches,visible=true,W,H,frame=0,progress=0
+let filmX=0,filmY=0,followId=0,cx=null,cy=null
 const videoLine=slot.parentElement,root=document.documentElement
 const canvas=stage.querySelector('.heroDots'),ctx=canvas.getContext('2d')
 let mx=-500,my=-500,force=0,inside=false,tick=0,clock=0,last=0
@@ -44,6 +46,28 @@ function playback(){
  control.textContent=paused?'Play motion':'Pause motion'
 }
 control.onclick=()=>{paused=!paused;playback()}
+soundToggle.onclick=()=>{
+ const enabling=film.muted
+ film.muted=!enabling
+ if(enabling)film.volume=1
+ soundToggle.textContent=enabling?'Sound Off':'Sound On'
+ soundToggle.setAttribute('aria-pressed',String(enabling))
+ soundToggle.setAttribute('aria-label',enabling?'Mute video sound':'Play video sound')
+}
+function follow(){
+ if(!soundWrap.classList.contains('is-on')){followId=0;return}
+ const tx=mx-filmX,ty=my-filmY
+ if(cx===null){cx=tx;cy=ty}
+ cx+=(tx-cx)*.25;cy+=(ty-cy)*.25
+ soundToggle.style.left=cx+'px';soundToggle.style.top=cy+'px'
+ followId=requestAnimationFrame(follow)
+}
+soundWrap.addEventListener('pointermove',e=>{
+ const b=stage.getBoundingClientRect()
+ mx=e.clientX-b.left;my=e.clientY-b.top
+ if(!followId)followId=requestAnimationFrame(follow)
+})
+soundWrap.addEventListener('pointerleave',()=>{if(followId){cancelAnimationFrame(followId);followId=0}})
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;playback()}).observe(hero)
 function paint(){
  const goal=reduced.matches?0:Math.max(0,Math.min(1,-hero.getBoundingClientRect().top/H))
@@ -59,7 +83,13 @@ function paint(){
  const x=start.left-box.left,y=start.top-box.top,w=start.width,h=start.height
  const lineOpacity=Number(getComputedStyle(videoLine).opacity)
  slot.style.background='none'
- Object.assign(film.style,{left:x*(1-t)+'px',top:y*(1-t)+'px',width:w+(W-w)*t+'px',height:h+(H-h)*t+'px',visibility:'visible',opacity:Math.max(t,lineOpacity)})
+ const fx=x*(1-t),fy=y*(1-t),fw=w+(W-w)*t,fh=h+(H-h)*t
+ filmX=fx;filmY=fy
+ Object.assign(film.style,{left:fx+'px',top:fy+'px',width:fw+'px',height:fh+'px',visibility:'visible',opacity:Math.max(t,lineOpacity)})
+ Object.assign(soundWrap.style,{left:fx+'px',top:fy+'px',width:fw+'px',height:fh+'px'})
+ const onNow=t>.55
+ if(onNow&&!soundWrap.classList.contains('is-on'))cx=cy=null
+ soundWrap.classList.toggle('is-on',onNow)
  caption.firstElementChild.style.opacity=caption.children[1].style.opacity=Math.max(0,1-3*p)
  const entering=root.classList.contains('folio-loading')||videoLine.getAnimations().some(a=>a.pending||a.playState==='running')
  frame=p!==goal||entering?requestAnimationFrame(paint):0
