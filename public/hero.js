@@ -93,6 +93,35 @@ new IntersectionObserver(([entry])=>{
  playback()
 }).observe(film)
 document.addEventListener('visibilitychange',playback)
+const portrait=matchMedia(film.querySelector('source[media]').media)
+let resumeAt=null
+portrait.addEventListener('change',()=>{
+ resumeAt=resumeAt??film.currentTime
+ ++playRequest
+ film.load()
+ request()
+})
+film.addEventListener('loadedmetadata',()=>{
+ if(resumeAt!==null){
+  film.currentTime=Math.min(resumeAt,film.duration)
+  resumeAt=null
+  playback()
+ }
+})
+// Extend the frame's edges on tall phones without stretching the foreground.
+const backdrop=document.createElement('canvas')
+backdrop.width=36
+backdrop.height=64
+backdrop.setAttribute('aria-hidden','true')
+backdrop.style.cssText='position:absolute;pointer-events:none;filter:blur(18px);transform:scale(1.12);display:none'
+film.before(backdrop)
+film.style.zIndex='1'
+const ambient=backdrop.getContext('2d')
+function drawBackdrop(){
+ if(backdrop.style.display==='block'&&film.readyState>=2)ambient.drawImage(film,0,0,36,64)
+}
+film.addEventListener('timeupdate',drawBackdrop)
+film.addEventListener('loadeddata',drawBackdrop)
 function paint(){
  const scroll=-hero.getBoundingClientRect().top/H
  const goal=reduced.matches?Number(scroll>.45):Math.max(0,Math.min(1,scroll))
@@ -115,6 +144,18 @@ function paint(){
  Object.assign(film.style,rect,{visibility:'visible',opacity:Math.max(t,lineOpacity)})
  Object.assign(soundWrap.style,rect)
  const expanded=t>.55
+ const mobileFrame=portrait.matches&&expanded
+ film.style.objectFit=mobileFrame&&t===1?'contain':'cover'
+ film.style.background=mobileFrame?'transparent':'#fff'
+ if(mobileFrame){
+  const blend=(t-.55)/.45
+  const insetX=Math.max(0,fw-fh*9/16)*blend/2
+  const insetY=Math.max(0,fh-fw*16/9)*blend/2
+  Object.assign(film.style,{left:fx+insetX+'px',top:fy+insetY+'px',width:fw-2*insetX+'px',height:fh-2*insetY+'px'})
+  const enteringFrame=backdrop.style.display!=='block'
+  Object.assign(backdrop.style,rect,{display:'block',opacity:blend})
+  if(enteringFrame)drawBackdrop()
+ }else backdrop.style.display='none'
  if(!expanded&&!film.muted)film.muted=true
  soundWrap.classList.toggle('is-on',expanded)
  control.classList.toggle('over-video',expanded)
