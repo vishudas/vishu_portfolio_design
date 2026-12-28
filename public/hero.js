@@ -3,7 +3,21 @@ const hero=document.querySelector('#hero'),stage=hero.firstElementChild,film=doc
 const soundWrap=document.querySelector('#soundWrap'),soundToggle=document.querySelector('#soundToggle')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 let paused=reduced.matches,visible=true,W,H,frame=0,progress=0
-let filmX=0,filmY=0,followId=0,cx=null,cy=null
+const touch=matchMedia('(hover: none), (pointer: coarse), (max-width: 700px)')
+const badge=document.createElement('span')
+badge.className='soundBadge'
+const label=document.createElement('span')
+badge.innerHTML='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="mute" d="m16 10 5 5m0-5-5 5"/><path class="waves" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg>'
+badge.append(label)
+soundToggle.replaceChildren(badge)
+soundToggle.setAttribute('aria-label','Video sound')
+function syncSound(){
+ soundToggle.setAttribute('aria-pressed',String(!film.muted))
+ label.textContent=touch.matches?(film.muted?'Tap to unmute':'Tap to mute'):(film.muted?'Sound on':'Sound off')
+}
+film.addEventListener('volumechange',syncSound)
+touch.addEventListener('change',syncSound)
+syncSound()
 const videoLine=slot.parentElement,root=document.documentElement
 const canvas=stage.querySelector('.heroDots'),ctx=canvas.getContext('2d')
 let mx=-500,my=-500,force=0,inside=false,tick=0,clock=0,last=0
@@ -39,39 +53,50 @@ function drawDots(now){
  if(!paused)queueDots()
 }
 function queueDots(){if(!tick&&visible&&progress<1)tick=requestAnimationFrame(drawDots)}
+let playRequest=0
 function playback(){
+ const id=++playRequest
  queueDots()
- if(paused||!visible)film.pause()
- else film.play().catch(()=>{if(visible){paused=true;control.textContent='Play motion'}})
  control.textContent=paused?'Play motion':'Pause motion'
+ if(paused||!visible||document.hidden){film.pause();return}
+ film.play().catch(()=>{
+  if(id!==playRequest)return
+  film.muted=true
+  paused=true
+  control.textContent='Play motion'
+ })
 }
 control.onclick=()=>{paused=!paused;playback()}
 soundToggle.onclick=()=>{
- const enabling=film.muted
- film.muted=!enabling
- if(enabling)film.volume=1
- soundToggle.textContent=enabling?'Sound Off':'Sound On'
- soundToggle.setAttribute('aria-pressed',String(enabling))
- soundToggle.setAttribute('aria-label',enabling?'Mute video sound':'Play video sound')
+ film.muted=!film.muted
+ if(!film.muted){
+  if(film.volume===0)film.volume=1
+  paused=false
+  playback()
+ }
+ syncSound()
 }
-function follow(){
- if(!soundWrap.classList.contains('is-on')){followId=0;return}
- const tx=mx-filmX,ty=my-filmY
- if(cx===null){cx=tx;cy=ty}
- cx+=(tx-cx)*.25;cy+=(ty-cy)*.25
- soundToggle.style.left=cx+'px';soundToggle.style.top=cy+'px'
- followId=requestAnimationFrame(follow)
+function positionBadge(e){
+ if(touch.matches||e.pointerType==='touch')return
+ const box=soundToggle.getBoundingClientRect()
+ const r=badge.offsetWidth/2+6
+ const clamp=(n,size)=>size<2*r?size/2:Math.max(r,Math.min(size-r,n))
+ badge.style.left=clamp(e.clientX-box.left,box.width)+'px'
+ badge.style.top=clamp(e.clientY-box.top,box.height)+'px'
 }
-soundWrap.addEventListener('pointermove',e=>{
- const b=stage.getBoundingClientRect()
- mx=e.clientX-b.left;my=e.clientY-b.top
- if(!followId)followId=requestAnimationFrame(follow)
-})
-soundWrap.addEventListener('pointerleave',()=>{if(followId){cancelAnimationFrame(followId);followId=0}})
-new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;playback()}).observe(hero)
+soundToggle.addEventListener('pointerenter',positionBadge)
+soundToggle.addEventListener('pointermove',positionBadge)
+soundToggle.addEventListener('pointerleave',()=>{badge.style.left=badge.style.top=''})
+new IntersectionObserver(([entry])=>{
+ visible=entry.isIntersecting
+ if(!visible)film.muted=true
+ playback()
+}).observe(film)
+document.addEventListener('visibilitychange',playback)
 function paint(){
- const goal=reduced.matches?0:Math.max(0,Math.min(1,-hero.getBoundingClientRect().top/H))
- progress+=(goal-progress)*.19
+ const scroll=-hero.getBoundingClientRect().top/H
+ const goal=reduced.matches?Number(scroll>.45):Math.max(0,Math.min(1,scroll))
+ progress=reduced.matches?1:progress+(goal-progress)*.19
  if(Math.abs(goal-progress)<.0005)progress=goal
  if(!paused)queueDots()
  const p=progress, t=p*p*(3-2*p)
@@ -80,16 +105,22 @@ function paint(){
  // Use the slot's actual painted rectangle, including the entrance transform.
  // This keeps the inline video aligned even while the heading is revealing.
  const box=stage.getBoundingClientRect(),start=slot.getBoundingClientRect()
- const x=start.left-box.left,y=start.top-box.top,w=start.width,h=start.height
+ const x=start.left-box.left,y=start.top-box.top+.46*H*p,w=start.width,h=start.height
  const lineOpacity=Number(getComputedStyle(videoLine).opacity)
  slot.style.background='none'
- const fx=x*(1-t),fy=y*(1-t),fw=w+(W-w)*t,fh=h+(H-h)*t
- filmX=fx;filmY=fy
- Object.assign(film.style,{left:fx+'px',top:fy+'px',width:fw+'px',height:fh+'px',visibility:'visible',opacity:Math.max(t,lineOpacity)})
- Object.assign(soundWrap.style,{left:fx+'px',top:fy+'px',width:fw+'px',height:fh+'px'})
- const onNow=t>.55
- if(onNow&&!soundWrap.classList.contains('is-on'))cx=cy=null
- soundWrap.classList.toggle('is-on',onNow)
+ // Expand toward a 16:9 frame between the fixed nav and playback controls.
+ const top=62, bottom=touch.matches&&H>480?112:64
+ const targetW=Math.min(W,Math.max(80,H-top-bottom)*16/9)
+ const targetH=targetW*9/16
+ const fw=w+(targetW-w)*t,fh=h+(targetH-h)*t
+ const fx=x*(1-t)+(W-targetW)*t/2
+ const fy=y*(1-t)+(top+(H-top-bottom-targetH)/2)*t
+ const rect={left:fx+'px',top:fy+'px',width:fw+'px',height:fh+'px'}
+ Object.assign(film.style,rect,{visibility:'visible',opacity:Math.max(t,lineOpacity)})
+ Object.assign(soundWrap.style,rect)
+ const expanded=t>.55
+ if(!expanded&&!film.muted)film.muted=true
+ soundWrap.classList.toggle('is-on',expanded)
  caption.firstElementChild.style.opacity=caption.children[1].style.opacity=Math.max(0,1-3*p)
  const entering=root.classList.contains('folio-loading')||videoLine.getAnimations().some(a=>a.pending||a.playState==='running')
  frame=p!==goal||entering?requestAnimationFrame(paint):0
@@ -110,6 +141,7 @@ videoLine.addEventListener('animationend',request)
 new MutationObserver(request).observe(root,{attributes:true,attributeFilter:['class']})
 addEventListener('scroll',request,{passive:true})
 addEventListener('resize',measure)
+touch.addEventListener('change',measure)
 reduced.onchange=()=>{paused=reduced.matches;measure();playback()}
 measure()
 })()
