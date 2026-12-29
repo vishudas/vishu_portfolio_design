@@ -22,7 +22,7 @@
  }
  list.querySelectorAll('.honor').forEach((row,i)=>{
   const img=new Image()
-  img.src='/honor-'+(row.dataset.art||i+1)+'.svg'
+  img.src=row.dataset.art==='2'?'/skyline-award.webp':'/honor-'+(row.dataset.art||i+1)+'.svg'
   img.alt=''
   img.style.setProperty('--lean',i%2?'4deg':'-4deg')
   box.append(img)
