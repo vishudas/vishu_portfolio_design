@@ -123,3 +123,22 @@ html:has(#os[open]){overflow:hidden}
 #os .award-list li:nth-child(3n) .award-trophy{animation-delay:-2.2s}
 @keyframes os-trophy-sway{0%,100%{transform:translate(-2px,0) rotate(-5deg)}50%{transform:translate(3px,-5px) rotate(6deg)}}
 @media(prefers-reduced-motion:reduce){#os .award-trophy{animation:none}}
+
+@media (pointer:coarse),(max-width:700px),(max-height:500px){
+ #os .window.arcade.playing[open]{--wide:100dvw;--short:100dvh;position:fixed;inset:50% auto auto 50%;translate:-50% -50%;margin:0;width:var(--wide);height:var(--short);max-width:none;max-height:none;box-sizing:border-box;border:0;border-radius:0;box-shadow:none;overflow:hidden;display:grid;grid-template-rows:42px 1fr;animation:none}
+ #os .arcade.playing .strip{padding:3px max(14px,env(safe-area-inset-right)) 3px max(14px,env(safe-area-inset-left));justify-content:space-between;box-sizing:border-box}
+ #os .arcade.playing .content{min-height:0!important;display:grid;place-items:center;overflow:hidden}
+ #os .arcade.playing .run{width:100%;height:100%;object-fit:contain;min-height:0;position:absolute;inset:0;touch-action:none}
+ #os .arcade.playing .gamekeys{position:absolute;inset:auto 0 max(13px,env(safe-area-inset-bottom));padding:0 max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left));gap:10px}
+ #os .arcade.playing .gamekeys button{min-width:54px;height:48px;opacity:.88;font-size:16px}
+ #os .arcade.playing .gamekeys .jump{min-width:90px}
+ #os .arcade.playing .gamekeys .pause{font-size:13px;height:40px}
+ #os .arcade.playing .splash{z-index:2;overscroll-behavior:contain}
+ #os .arcade.playing .splash h2{font-size:26px;margin:0 0 4px}
+ #os .arcade.playing .ranks ol{max-height:65px}
+ #os .arcade.playing .play{margin-top:7px}
+ #os .arcade:not(.playing) .splash>p:nth-of-type(2){display:none}
+}
+@media (orientation:portrait) and (pointer:coarse),(orientation:portrait) and (max-width:700px){
+ #os .window.arcade.playing[open]{--wide:100dvh;--short:100dvw;rotate:90deg}
+}

@@ -23,6 +23,28 @@ function sprintPlatformMotion(px,py,vx,vy,dt,platforms,minX){
 function startSprint(root,sprite){
  const $=s=>root.querySelector(s),canvas=$('.run'),ctx=canvas.getContext('2d'),splash=$('.splash')
  const ac=new AbortController(),on=(el,event,fn)=>el.addEventListener(event,fn,{signal:ac.signal})
+ const dialog=root.closest('dialog')
+ dialog.classList.remove('playing')
+ let audio
+ function enableAudio(){
+  try{
+   audio??=new (window.AudioContext||window.webkitAudioContext)()
+   if(audio.state==='suspended')audio.resume().catch(()=>{})
+  }catch{}
+ }
+ function effect(fall){
+  if(audio?.state!=='running')return
+  const osc=audio.createOscillator(),gain=audio.createGain(),t=audio.currentTime,d=fall ? .53:.16
+  osc.type=fall?'triangle':'square'
+  osc.frequency.setValueAtTime(fall?480:310,t)
+  osc.frequency.exponentialRampToValueAtTime(fall?52:920,t+d)
+  gain.gain.setValueAtTime(0,t)
+  gain.gain.linearRampToValueAtTime(fall ? .19:.046,t+.009)
+  gain.gain.exponentialRampToValueAtTime(.0001,t+d)
+  osc.connect(gain).connect(audio.destination)
+  osc.start(t);osc.stop(t+d)
+ }
+ ac.signal.addEventListener('abort',()=>audio?.close())
  const held=new Set(),opening=[
  [0,218,282],[145,166,70],[238,126,67],[333,203,190],[413,150,66],[573,177,106],
  [731,213,280],[854,161,74],[965,123,69],[1067,192,113],[1230,158,110],
@@ -102,7 +124,7 @@ function startSprint(root,sprite){
   }
  }
  change.onclick=()=>{
-  version++;state='intro';panel.hidden=change.hidden=true;runner.hidden=hint.hidden=false
+  dialog.classList.remove('playing');version++;state='intro';panel.hidden=change.hidden=true;runner.hidden=hint.hidden=false
   $('h2').textContent='Skyline Sprint';$('p').textContent='One life. Run as far as you can, collect coins and jump on blobs.'
   play.textContent='Start game ▶';input.value='';validate();input.focus()
  }
@@ -130,6 +152,7 @@ function startSprint(root,sprite){
  if(state==='intro'){validate();if(play.disabled)return;name=input.value.trim();runner.hidden=true}
  if(state!=='paused'){version++;token=crypto.randomUUID();restart()}
  held.clear()
+ enableAudio();input.blur();dialog.classList.add('playing')
  state='run';splash.hidden=true;canvas.focus({preventScroll:true});prev=performance.now()
  }
  const map={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',Space:'jump',ArrowUp:'jump',KeyW:'jump'}
@@ -152,6 +175,7 @@ function startSprint(root,sprite){
  for(let i=0;i<8;i++)particles.push({x,y,color,vx:Math.cos(i*2.4)*56,vy:-42-i*8,life:.42})
  }
  function hit(){
+ effect(true)
  overlay('lost','Game Over',distance+' m travelled. Try another run?','Retry ↻')
  }
  function step(dt){
@@ -159,7 +183,7 @@ function startSprint(root,sprite){
  const axis=Number(held.has('right'))-Number(held.has('left'))
  if(axis)dir=axis
  vx+=Math.max(-1450*dt,Math.min(1450*dt,axis*165-vx))
- if(buffer>0&&grace>0){vy=-343;buffer=grace=0;burst(px,py,white)}
+ if(buffer>0&&grace>0){effect(false);vy=-343;buffer=grace=0;burst(px,py,white)}
  const before=py
  vy+=820*dt
  const motion=sprintPlatformMotion(px,py,vx,vy,dt,platforms,camera+10)
@@ -192,21 +216,42 @@ function startSprint(root,sprite){
  const gradient=ctx.createLinearGradient(0,0,0,221)
  gradient.addColorStop(0,'#6247b9');gradient.addColorStop(.54,'#ed89ac');gradient.addColorStop(1,'#ffd792')
  box(0,0,480,270,gradient)
+ const phase=time%36
+ const night=Math.max(0,Math.min(1,(phase-7)/5,(36-phase)/5))
+ ctx.globalAlpha=night
+ const sky=ctx.createLinearGradient(0,0,0,230)
+ sky.addColorStop(0,'#070e32');sky.addColorStop(.63,'#243677');sky.addColorStop(1,'#7955a3')
+ box(0,0,480,270,sky)
+ ctx.globalAlpha=1
  for(let i=0;i<45;i++)box((i*79+480-(camera*.08%480))%480,(i*31)%101,2,1,'#ffe4d9')
+ ctx.globalAlpha=1-night
  for(let i=-36;i<=36;i+=2){
  const r=Math.round(Math.sqrt(1296-i*i))
  if(i<12||i%6!==0)box((415-camera*.045%564+564)%564-42-r,92+i,2*r,2,'#ffe397')
  }
+ ctx.globalAlpha=night
+ for(let i=-18;i<=18;i++){
+  const r=Math.round(Math.sqrt(324-i*i))
+  box(376-r,65+i,2*r,1,'#fff7cd')
+ }
+ for(let i=0;i<32;i++){
+  ctx.globalAlpha=night*(.6+.4*Math.sin(time*3+i))
+  const x=(i*83+480-camera*.04%480)%480,y=14+i*47%107
+  box(x-2,y,5,1,white);box(x,y-2,1,5,white)
+ }
+ ctx.globalAlpha=1-.88*night
  for(let i=0;i<8;i++){
  const x=i*114-55-(camera*.16%342),y=52+(i*47)%67
  box(x,y,86,3,'#ffc0ba');box(x+22,y-5,42,5,'#ffc0ba');box(x+29,y-8,21,3,'#ffc0ba')
  }
+ ctx.globalAlpha=1
  for(let j=0;j<2;j++)for(let i=0;i<63;i++){
  const x=i*26-(camera*(.24+j*.25)%1040),y=137+j*54+Math.floor(Math.sin(i*16+j)*29)
  if(x< -32||x>480)continue
  const col=j?'#453477':'#9260a4'
  box(x,y,27,170,col);box(x+6,y-6,14,6,col);box(x+9,y-16,2,12,col)
- for(let k=0;k<20;k++)if((k+i)%3)box(x+4+k%3*7,y+6+Math.floor(k/3)*9,3,4,j?'#9471c6':'#f39bb1')
+ ctx.globalAlpha=night*.72;box(x,y,27,170,"#101639");ctx.globalAlpha=1
+ for(let k=0;k<20;k++)if((k+i)%3)box(x+4+k%3*7,y+6+Math.floor(k/3)*9,3,4,night>.48&&(k+i)%4?'#ffe097':j?'#9471c6':'#f39bb1')
  }
  ctx.save();ctx.translate(-Math.round(camera),0)
  for(const [x,y,w] of platforms){
