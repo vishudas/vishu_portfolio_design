@@ -44,6 +44,20 @@ function startSprint(root,sprite){
   osc.connect(gain).connect(audio.destination)
   osc.start(t);osc.stop(t+d)
  }
+ function coinChime(){
+  if(audio?.state!=='running')return
+  const now=audio.currentTime
+  // A bright strike and a short metallic overtone.
+  for(const [frequency,volume,decay] of [[1320,.105,.21],[2870,.038,.09]]){
+   const tone=audio.createOscillator(),gain=audio.createGain()
+   tone.frequency.setValueAtTime(frequency,now)
+   gain.gain.setValueAtTime(0,now)
+   gain.gain.linearRampToValueAtTime(volume,now+.004)
+   gain.gain.exponentialRampToValueAtTime(.0001,now+decay)
+   tone.connect(gain).connect(audio.destination)
+   tone.start(now);tone.stop(now+decay)
+  }
+ }
  ac.signal.addEventListener('abort',()=>audio?.close())
  const held=new Set(),opening=[
  [0,218,282],[145,166,70],[238,126,67],[333,203,190],[413,150,66],[573,177,106],
@@ -78,12 +92,26 @@ function startSprint(root,sprite){
  const play=$('.play'),hint=splash.querySelectorAll('p')[1]
  play.insertAdjacentHTML('beforebegin',`
  <div class="runner"><input aria-label="Player name" placeholder="Enter player name" maxlength="18" required autocomplete="off"><small>Top 50 · One personal best per name. Equal distances share a rank.<br>Names and results are visible to everyone.</small></div>
- <section class="ranks" hidden><strong>Leaderboard · Top 50</strong><div role="status"></div><ol></ol><div class="pages"><button hidden>Previous</button><button hidden>Next</button><button hidden>Retry save</button></div></section>`)
- play.insertAdjacentHTML('afterend','<button class="switchRunner">Change player</button>')
+ <section class="ranks" id="sprint-ranks" hidden><strong>Leaderboard · Top 50</strong><div role="status"></div><ol></ol><div class="pages"><button hidden>Previous</button><button hidden>Next</button><button hidden>Retry save</button></div></section>`)
+ play.insertAdjacentHTML('afterend','<button type="button" class="viewRanks" aria-expanded="false" aria-controls="sprint-ranks">View Leaderboard</button><button class="switchRunner">Change player</button>')
  const runner=$('.runner'),input=$('.runner input'),panel=$('.ranks'),list=$('.ranks ol'),message=$('.ranks [role=status]'),change=$('.switchRunner')
  const [back,next,retry]=panel.querySelectorAll('button')
  let name='',token,current,version=0
  change.hidden=true
+ const viewRanks=$('.viewRanks')
+ viewRanks.onclick=()=>{
+  const browsing=state==='intro'
+  state=browsing?'scores':'intro'
+  version++
+  current=null
+  list.replaceChildren()
+  panel.hidden=!browsing
+  play.hidden=runner.hidden=hint.hidden=$('p').hidden=browsing
+  viewRanks.textContent=browsing?'← Back to game':'View Leaderboard'
+  viewRanks.setAttribute('aria-expanded',String(browsing))
+  splash.scrollTop=0
+  if(browsing)leaderboard(0)
+ }
  function validate(){
   const value=input.value.trim()
   play.disabled=!/[\p{L}\p{N}]/u.test(value)||/[\p{Cc}\p{Cf}]/u.test(value)
@@ -101,8 +129,12 @@ function startSprint(root,sprite){
    const data=await res.json()
    if(request!==version||ac.signal.aborted)return
    if(run)current=data.mine
-   message.textContent=current?name+' · '+(current.place==null?'Outside top 50':'Rank #'+current.place)+' · Best '+current.distance+' m':distance+' m'
+   if(state==='scores'){
+    message.textContent=data.rows.length?'Showing '+(offset+1)+'–'+(offset+data.rows.length)+' · By distance':'No scores yet. Be the first to play!'
+   }else{
+    message.textContent=current?name+' · '+(current.place==null?'Outside top 50':'Rank #'+current.place)+' · Best '+current.distance+' m':distance+' m'
    if(!data.rows.length)message.textContent+=' Be the first!'
+   }
    list.replaceChildren()
    for(const row of data.rows){
     const li=document.createElement('li')
@@ -124,6 +156,7 @@ function startSprint(root,sprite){
   }
  }
  change.onclick=()=>{
+  viewRanks.hidden=false
   dialog.classList.remove('playing');version++;state='intro';panel.hidden=change.hidden=true;runner.hidden=hint.hidden=false
   $('h2').textContent='Skyline Sprint';$('p').textContent='One life. Run as far as you can, collect coins and jump on blobs.'
   play.textContent='Start game ▶';input.value='';validate();input.focus()
@@ -149,9 +182,11 @@ function startSprint(root,sprite){
  function pause(){if(state==='run')overlay('paused','Paused',distance+' m travelled · '+score+' coins collected','Resume ▶')}
  $('.pause').onclick=pause
  $('.play').onclick=()=>{
+ if(state==='scores')return
  if(state==='intro'){validate();if(play.disabled)return;name=input.value.trim();runner.hidden=true}
  if(state!=='paused'){version++;token=crypto.randomUUID();restart()}
  held.clear()
+ viewRanks.hidden=true
  enableAudio();input.blur();dialog.classList.add('playing')
  state='run';splash.hidden=true;canvas.focus({preventScroll:true});prev=performance.now()
  }
@@ -193,7 +228,7 @@ function startSprint(root,sprite){
  distance=Math.max(distance,Math.floor(Math.max(0,px-42)/10))
  if(py>290){hit();return}
  for(const coin of coins)if(!coin.got&&Math.abs(px-coin.x)<14&&Math.abs(py-12-coin.y)<18){
- coin.got=true;score++;burst(coin.x,coin.y,'#ffe45b')
+ coin.got=true;score++;coinChime();burst(coin.x,coin.y,'#ffe45b')
  }
  for(const e of enemies){
  if(e.gone)continue
