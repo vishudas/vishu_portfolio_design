@@ -1,26 +1,34 @@
 (()=>{
 const yard=document.querySelector('#cats'),foot=yard.parentElement,toggle=document.querySelector('#meow')
 const reduced=matchMedia('(prefers-reduced-motion:reduce)')
-let audio,enabled=true,inside=false,greeted=false,mouse,held,W,H,size,frame,last
-function cry(lift=false){
- if(!enabled||audio?.state!=='running')return
- const t=audio.currentTime,d=lift?.34:.63,p=lift?590:395
- const voice=audio.createOscillator(),volume=audio.createGain(),filter=audio.createBiquadFilter()
- voice.type='sawtooth'
- filter.type='bandpass';filter.Q.value=2
- filter.frequency.setValueAtTime(940,t);filter.frequency.linearRampToValueAtTime(1550,t+d*.36);filter.frequency.linearRampToValueAtTime(710,t+d)
- voice.frequency.setValueCurveAtTime(new Float32Array([.83,1,1.25,1.32,1.31,1.26,1.16,.99,.86,.78].map(v=>v*p)),t,d)
- volume.gain.setValueAtTime(0,t);volume.gain.linearRampToValueAtTime(.085,t+.07);volume.gain.exponentialRampToValueAtTime(.0001,t+d)
- voice.connect(filter).connect(volume).connect(audio.destination);voice.start(t);voice.stop(t+d)
+let enabled=true,inside=false,mouse,held,W,H,size,frame,last
+const meow=new Audio('/meow.mp3')
+meow.preload='auto'
+function cry(){
+ if(!enabled)return
+ meow.currentTime=0
+ meow.play().catch(()=>{})
 }
-function greet(){if(inside&&!greeted&&enabled&&audio?.state==='running'){greeted=true;cry()}}
-function unlock(e){
- if(!enabled||e.target===toggle||!window.AudioContext)return
- audio??=new AudioContext()
- audio.resume().then(greet).catch(()=>{})
+toggle.onclick=()=>{
+ enabled=!enabled
+ toggle.textContent=enabled?'Sound on':'Sound off'
+ if(enabled)cry()
+ else meow.pause()
 }
-for(const event of ['pointerdown','keydown','click'])document.addEventListener(event,unlock)
-toggle.onclick=()=>{enabled=!enabled;toggle.textContent=enabled?'Sound on':'Sound off';if(enabled){greeted=false;unlock({})}else audio?.suspend()}
+// Native cursor keeps tracking smooth even while canvas animation is paused.
+const rat=`<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<g stroke="#17141f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<path d="M33 30C48 30 46 45 34 42S23 45 23 45" fill="none" stroke="#ff9dac" stroke-width="3"/>
+<path fill="#bbb6cf" stroke="white" stroke-width="5" d="M4 5Q29 2 37 21C45 43 14 40 10 25Z"/>
+<path fill="#bbb6cf" d="M4 5Q29 2 37 21C45 43 14 40 10 25Z"/>
+<g fill="#ffacbb"><circle cx="25" cy="10" r="7"/><circle cx="10" cy="24" r="7"/><circle cx="4" cy="5" r="2.7"/></g>
+<path stroke="#fff" d="M22 8q2-3 5-1M7 22q2-3 5-1"/>
+<circle cx="15" cy="10" r="1.6"/><circle cx="10" cy="15" r="1.6"/>
+</g></svg>`
+foot.dataset.catChase=''
+const style=document.createElement('style')
+style.textContent='@media(any-hover:hover) and (any-pointer:fine){[data-cat-chase],[data-cat-chase] *{cursor:url("data:image/svg+xml,'+encodeURIComponent(rat)+'") 4 5,auto!important}}'
+document.head.append(style)
 function draw(cat,t,walk){
  const {ctx:c,i}=cat,lift=held===cat
  c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,112,100)
@@ -58,14 +66,15 @@ function draw(cat,t,walk){
 }
 const clamp=(n,max)=>Math.max(0,Math.min(n,max))
 function point(e){const r=yard.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
-foot.onpointermove=e=>{if(e.pointerType==='mouse')mouse=point(e)}
+foot.onpointerenter=foot.onpointermove=e=>{if(e.pointerType==='mouse')mouse=point(e)}
 foot.onpointerleave=()=>mouse=null
 const cats=Array.from({length:10},(_,i)=>{
  const el=document.createElement('canvas');el.width=224;el.height=200;yard.append(el)
  const cat={el,i,ctx:el.getContext('2d'),dir:i%2?1:-1,step:i,x:0,y:0}
+ el.onclick=cry
  el.onpointerdown=e=>{
  if(held||e.button!==0)return
- held=cat;el.setPointerCapture(e.pointerId);const pos=point(e);cat.dx=pos.x-cat.x;cat.dy=pos.y-cat.y;cry(true)
+ held=cat;el.setPointerCapture(e.pointerId);const pos=point(e);cat.dx=pos.x-cat.x;cat.dy=pos.y-cat.y
  }
  el.onpointermove=e=>{if(held===cat){const p=point(e);cat.x=clamp(p.x-cat.dx,W-size);cat.y=clamp(p.y-cat.dy,H-size*.9)}}
  el.onlostpointercapture=()=>{if(held===cat){held=null;mouse=null;cat.next=0;el.animate([{translate:'0 -6px'},{translate:'0 3px'},{translate:'0 0'}],{duration:300})}}
@@ -98,9 +107,10 @@ function loop(ms){
  const u=a.x-b.x,v=a.y-b.y,d=Math.hypot(u,v)||1
  if(d<size*.8){const f=(size*.8-d)*5/d;dx+=u*f;dy+=v*f}
  }
- const dist=Math.hypot(dx,dy),speed=mouse?85+a.i*4:22+a.i*2
- const move=a!==held&&!reduced.matches&&dist>3?Math.min(dt*speed,dt*dist*1.6):0
+ const dist=Math.hypot(dx,dy),speed=mouse?205+a.i*12:22+a.i*2
+ const move=a!==held&&!reduced.matches&&dist>3?Math.min(dt*speed,dt*dist*(mouse?3.6:1.6)):0
  if(move){a.x=clamp(a.x+dx/dist*move,W-size);a.y=clamp(a.y+dy/dist*move,H-size*.9);a.step+=move*.13;if(Math.abs(dx)>10)a.dir=Math.sign(dx)}
+ if(mouse&&a!==held&&Math.abs(mouse.x-a.x-size/2)>5)a.dir=Math.sign(mouse.x-a.x-size/2)
  a.el.style.transform='translate3d('+a.x+'px,'+a.y+'px,0)'
  a.el.style.zIndex=a===held?500:String(Math.round(a.y))
  draw(a,reduced.matches?1:t,move?1:0)
@@ -110,7 +120,7 @@ new IntersectionObserver(entries=>{
  const entry=entries[entries.length-1]
  if(inside===entry.isIntersecting)return
  inside=entry.isIntersecting
- if(inside){last=performance.now();frame=requestAnimationFrame(loop);greet()}
- else{cancelAnimationFrame(frame);greeted=false;mouse=null}
+ if(inside){last=performance.now();frame=requestAnimationFrame(loop)}
+ else{cancelAnimationFrame(frame);mouse=null}
 }).observe(foot)
 })()
