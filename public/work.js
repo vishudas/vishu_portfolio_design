@@ -35,13 +35,24 @@ const observer=new IntersectionObserver(entries=>{
  entry.target.classList.add('visible')
  observer.unobserve(entry.target)
  }
-},{threshold:.1})
+},{rootMargin:'160px 0px'})
 function galleryCover(i){
  if(i>=6)return cover(i)
  const tint=['#7351ff','#146a54','#ff571c','#bdf638','#4536fb','#ffb255'][i]
- return `<div class="cover pair" style="--tint:${tint}" aria-hidden="true"><img src="/pairs/${2*i+1}.webp" alt=""><div class="wash"></div><img class="alternate" src="/pairs/${2*i+2}.webp" alt=""></div>`
+ return `<div class="cover pair" style="--tint:${tint}" aria-hidden="true"><img decoding="async" src="/pairs/${2*i+1}.webp" alt=""><div class="wash"></div><img decoding="async" fetchpriority="low" class="alternate" src="/pairs/${2*i+2}.webp" alt=""></div>`
 }
+let scrollTimer, scrolling=false, preview
+function clearPreview(){
+ preview?.classList.remove('preview')
+ preview=null
+}
+addEventListener('scroll',()=>{
+ if(!scrolling){scrolling=true;clearPreview()}
+ clearTimeout(scrollTimer)
+ scrollTimer=setTimeout(()=>{scrolling=false},140)
+},{passive:true})
 function draw(){
+ clearPreview()
  observer.disconnect()
  grid.replaceChildren()
  groups[group].forEach((i,n)=>{
@@ -57,11 +68,22 @@ function draw(){
   const ready=()=>{if(alternate.naturalWidth)card.classList.add('loaded')}
   alternate.onload=ready
   if(alternate.complete)ready()
-  card.onpointerenter=e=>{if(e.pointerType!=='touch')card.classList.add('preview')}
-  card.onpointerleave=()=>card.classList.remove('preview')
-  card.onpointerdown=e=>{if(e.pointerType==='touch')card.classList.add('preview')}
-  card.onpointercancel=()=>card.classList.remove('preview')
-  card.onpointerup=e=>{if(e.pointerType==='touch')card.classList.remove('preview')}
+  card.onpointermove=e=>{
+   if(scrolling||e.pointerType==='touch'||preview===card)return
+   clearPreview()
+   preview=card
+   card.classList.add('preview')
+  }
+  let holdTimer
+  card.onpointerdown=e=>{
+   if(e.pointerType==="touch")holdTimer=setTimeout(()=>{
+    if(!scrolling){clearPreview();preview=card;card.classList.add("preview")}
+   },180)
+  }
+  card.onpointerup=card.onpointerleave=card.onpointercancel=()=>{
+   clearTimeout(holdTimer)
+   if(preview===card)clearPreview()
+  }
  }
  card.onclick=()=>openProject(i,card)
  card.onfocus=()=>card.classList.add('visible')

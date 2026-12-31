@@ -75,12 +75,16 @@ new ResizeObserver(()=>{
  W=yard.clientWidth;H=yard.clientHeight;size=Math.min(124,W/5.5,H*.48)
  cats.forEach((a,i)=>{a.el.style.width=size+'px';a.x=(i%5+.5)*W/5-size/2;a.y=(i<5?.25:.75)*H-size*.45;a.next=0})
 }).observe(yard)
+// Keep native scrolling responsive while the footer crosses the viewport.
+let resumeAt=0
+addEventListener('scroll',()=>{resumeAt=performance.now()+130},{passive:true})
 function loop(ms){
  frame=requestAnimationFrame(loop)
  if(!size||ms-last<30)return
  const dt=Math.min(.06,(ms-last)/1000);last=ms
  const t=ms/1000,r=foot.getBoundingClientRect()
  foot.style.setProperty('--rise',reduced.matches?'0px':-Math.max(0,r.bottom-innerHeight)*.19+'px')
+ if(ms<resumeAt&&!held&&cats[0].el.style.transform)return
  for(const a of cats){
  if(t>=a.next){a.tx=Math.random()*(W-size);a.ty=Math.random()*(H-size*.9);a.next=t+3+Math.random()*5}
  let x=a.tx,y=a.ty
@@ -102,7 +106,9 @@ function loop(ms){
  draw(a,reduced.matches?1:t,move?1:0)
  }
 }
-new IntersectionObserver(([entry])=>{
+new IntersectionObserver(entries=>{
+ const entry=entries[entries.length-1]
+ if(inside===entry.isIntersecting)return
  inside=entry.isIntersecting
  if(inside){last=performance.now();frame=requestAnimationFrame(loop);greet()}
  else{cancelAnimationFrame(frame);greeted=false;mouse=null}
