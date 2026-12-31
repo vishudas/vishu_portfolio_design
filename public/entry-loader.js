@@ -1,4 +1,9 @@
 (() => {
+  const icon = document.createElement('link');
+  icon.rel = 'icon';
+  icon.href = '/favicon.ico?v=1';
+  document.head.appendChild(icon);
+
   const root = document.documentElement;
   if (!root.classList.contains('folio-loading')) return;
   const overlay = document.createElement('div');
