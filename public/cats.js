@@ -2,11 +2,11 @@
 const yard=document.querySelector('#cats'),foot=yard.parentElement,hint=document.querySelector('#meow')
 const reduced=matchMedia('(prefers-reduced-motion:reduce)')
 let inside=false,mouse,held,W,H,size,frame,last
-const meow=new Audio('/meow.mp3')
-meow.preload='auto'
+const yelp=new Audio('/cat-yelp.mp3')
+yelp.preload='auto'
 function cry(){
- meow.currentTime=0
- meow.play().catch(()=>{})
+ yelp.currentTime=0
+ yelp.play().catch(()=>{})
 }
 const pauseMs=7000
 function hit(cat){
