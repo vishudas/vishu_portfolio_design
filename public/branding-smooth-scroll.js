@@ -4,7 +4,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const root = document.documentElement;
   let frame = 0, lastTime = 0, current = 0, target = 0, applied = 0;
-  let damping = 100;
+  let lead = 0, fineInput = false;
 
   function stop() {
     if (frame) cancelAnimationFrame(frame);
@@ -17,7 +17,10 @@
     if (Math.abs(scrollY - applied) > 1) return stop();
     const dt = lastTime ? Math.min(50, now - lastTime) : 1000 / 60;
     lastTime = now;
-    current += (target - current) * (1 - Math.exp(-dt / damping));
+    // Soften each wheel notch first, then let the page coast to the same
+    // destination. Both stages converge without bouncing past the target.
+    lead += (target - lead) * (1 - Math.exp(-dt / (fineInput ? 16 : 34)));
+    current += (lead - current) * (1 - Math.exp(-dt / (fineInput ? 52 : 165)));
     const done = Math.abs(target - current) < 0.6;
     if (done) current = target;
     // Keep subpixel precision between frames, without starting a second CSS animation.
@@ -50,15 +53,15 @@
     const delta = event.deltaY * unit;
     const max = Math.max(0, root.scrollHeight - root.clientHeight);
     if (!frame || Math.abs(scrollY - applied) > 1) {
-      current = target = applied = scrollY;
+      current = lead = target = applied = scrollY;
     }
     // Drop any travel left over from the opposite direction immediately.
-    if ((target - current) * delta < 0) target = current;
+    if ((target - current) * delta < 0) lead = target = current;
+    // Keep a gesture's timing stable as the trackpad sends smaller trailing deltas.
+    if (target === current) fineInput = event.deltaMode === 0 && Math.abs(delta) < 40;
     target = Math.max(0, Math.min(max, target + delta));
     if (target === current) return stop();
     event.preventDefault();
-    // Shorter easing for fine trackpad input, which often has its own momentum.
-    damping = Math.abs(delta) < 45 ? 42 : 100;
     if (!frame) frame = requestAnimationFrame(animate);
   }
 
