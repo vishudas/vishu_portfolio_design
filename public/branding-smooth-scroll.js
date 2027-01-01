@@ -3,6 +3,8 @@
   'use strict';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const root = document.documentElement;
+  const wheelScale = 0.85;
+  const wheelCoastMs = 228;
   let frame = 0, lastTime = 0, current = 0, target = 0, applied = 0;
   let lead = 0, fineInput = false;
 
@@ -20,7 +22,7 @@
     // Soften each wheel notch first, then let the page coast to the same
     // destination. Both stages converge without bouncing past the target.
     lead += (target - lead) * (1 - Math.exp(-dt / (fineInput ? 16 : 34)));
-    current += (lead - current) * (1 - Math.exp(-dt / (fineInput ? 52 : 165)));
+    current += (lead - current) * (1 - Math.exp(-dt / (fineInput ? 52 : wheelCoastMs)));
     const done = Math.abs(target - current) < 0.6;
     if (done) current = target;
     // Keep subpixel precision between frames, without starting a second CSS animation.
@@ -52,14 +54,14 @@
     const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? root.clientHeight : 1;
     const delta = event.deltaY * unit;
     const max = Math.max(0, root.scrollHeight - root.clientHeight);
-    if (!frame || Math.abs(scrollY - applied) > 1) {
+    // On reversal, discard the previous glide and start at the visible position.
+    if (!frame || Math.abs(scrollY - applied) > 1 || (target - current) * delta < 0) {
       current = lead = target = applied = scrollY;
+      fineInput = event.deltaMode === 0 && Math.abs(delta) < 40;
     }
-    // Drop any travel left over from the opposite direction immediately.
-    if ((target - current) * delta < 0) lead = target = current;
-    // Keep a gesture's timing stable as the trackpad sends smaller trailing deltas.
-    if (target === current) fineInput = event.deltaMode === 0 && Math.abs(delta) < 40;
-    target = Math.max(0, Math.min(max, target + delta));
+    // Reduce wheel travel while keeping fine trackpad and whole-page distances intact.
+    const travel = fineInput || event.deltaMode === 2 ? delta : delta * wheelScale;
+    target = Math.max(0, Math.min(max, target + travel));
     if (target === current) return stop();
     event.preventDefault();
     if (!frame) frame = requestAnimationFrame(animate);
