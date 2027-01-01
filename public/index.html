@@ -273,7 +273,8 @@ dialog{width:100%;height:100%;max-height:none;max-width:none;border:none;margin:
           else document.getElementById('work').scrollIntoView()
         })
       }
-      frame.srcdoc = aboutHTML
+      // The embedded About page has its own scrolling viewport.
+      frame.srcdoc = aboutHTML.replace('<head>', '<head><link rel="stylesheet" href="/entry-loader.css"><script defer src="/branding-smooth-scroll.js"><\/script>')
       document.documentElement.style.overflow = 'hidden'
       document.body.append(frame)
       frame.focus()

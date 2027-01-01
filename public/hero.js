@@ -177,7 +177,10 @@ document.fonts.ready.then(measure)
 videoLine.addEventListener('animationstart',request)
 videoLine.addEventListener('animationend',request)
 new MutationObserver(request).observe(root,{attributes:true,attributeFilter:['class']})
-addEventListener('scroll',request,{passive:true})
+// Once the video fills the stage, scrolling further down no longer changes it.
+addEventListener('scroll',()=>{
+ if(progress!==1||scrollY<=H)request()
+},{passive:true})
 addEventListener('resize',measure)
 touch.addEventListener('change',measure)
 reduced.onchange=()=>{paused=reduced.matches;measure();playback()}

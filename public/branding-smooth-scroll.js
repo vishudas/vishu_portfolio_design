@@ -1,47 +1,75 @@
-/* Gentle wheel easing for the branding page. Native touch, keyboard and reduced-motion scrolling stay available. */
+// Ease vertical wheel input on the native page scroller. Touch and keys stay native.
 (() => {
- 'use strict';
- const reduced = matchMedia('(prefers-reduced-motion: reduce)');
- let frame = 0, current = window.scrollY, target = current, lastTime = 0, applied = current;
- const limit = () => Math.max(0, document.documentElement.scrollHeight - innerHeight);
- const clamp = y => Math.max(0, Math.min(limit(), y));
- const cancel = () => { if (frame) cancelAnimationFrame(frame); frame = 0; current = target = applied = window.scrollY; lastTime = 0; };
- function animate(now) {
-   const dt = Math.min(50, Math.max(1, now - (lastTime || now - 16.67)));
-   lastTime = now;
-   target = clamp(target);
-   current += (target - current) * (1 - Math.exp(-dt / 115));
-   const done = Math.abs(target - current) < .65;
-   if (done) current = target;
-   applied = current;
-   window.scrollTo({top: current, behavior: 'instant'});
-   if (done) { frame = 0; lastTime = 0; } else frame = requestAnimationFrame(animate);
- }
- function nestedScroll(e, dy) {
-   for (let el=e.target instanceof Element?e.target:null; el && el!==document.body; el=el.parentElement) {
-     if (el.matches('input,textarea,select,[contenteditable=true]')) return true;
-     const overflow = getComputedStyle(el).overflowY;
-     if ((overflow==='auto'||overflow==='scroll') && el.scrollHeight>el.clientHeight+1 &&
-          (dy>0?el.scrollTop+el.clientHeight<el.scrollHeight-1:el.scrollTop>0)) return true;
-   }
-   return false;
- }
- addEventListener('wheel', e => {
-   if (reduced.matches || !e.cancelable || e.defaultPrevented || e.ctrlKey || e.metaKey || Math.abs(e.deltaX)>Math.abs(e.deltaY) || document.fullscreenElement) return;
-   let delta = e.deltaY * (e.deltaMode===1?16:e.deltaMode===2?innerHeight:1);
-   if (!delta || nestedScroll(e,delta)) return;
-   if (!frame) { current = target = applied = window.scrollY; lastTime=0; }
-   if (frame && Math.sign(delta)!==Math.sign(target-current)) target=current;
-   const next=clamp(target+delta*.88);
-   if (Math.abs(next-target)<.01 && !frame) return;
-   e.preventDefault(); target=next;
-   if (!frame) frame=requestAnimationFrame(animate);
- }, {passive:false});
- addEventListener('scroll', () => {if(frame && Math.abs(window.scrollY-applied)>2) cancel();}, {passive:true});
- addEventListener('keydown', cancel, {passive:true});
- addEventListener('pointerdown', cancel, {passive:true});
- addEventListener('touchstart', cancel, {passive:true});
- addEventListener('resize', cancel, {passive:true});
- addEventListener('pagehide', cancel);
- reduced.addEventListener('change', cancel);
+  'use strict';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const root = document.documentElement;
+  let frame = 0, lastTime = 0, current = 0, target = 0, applied = 0;
+  let damping = 100;
+
+  function stop() {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    lastTime = 0;
+  }
+
+  function animate(now) {
+    // A link, browser navigation or another control may have moved the page.
+    if (Math.abs(scrollY - applied) > 1) return stop();
+    const dt = lastTime ? Math.min(50, now - lastTime) : 1000 / 60;
+    lastTime = now;
+    current += (target - current) * (1 - Math.exp(-dt / damping));
+    const done = Math.abs(target - current) < 0.6;
+    if (done) current = target;
+    // Keep subpixel precision between frames, without starting a second CSS animation.
+    applied = current;
+    window.scrollTo({top: current, behavior: 'instant'});
+    if (done) stop();
+    else frame = requestAnimationFrame(animate);
+  }
+
+  function nativeScroll(event) {
+    if (document.fullscreenElement || document.querySelector('dialog[open]')) return true;
+    if (['hidden', 'clip'].includes(getComputedStyle(root).overflowY)) return true;
+    for (const el of event.composedPath()) {
+      if (el === document.body || el === root) break;
+      if (!(el instanceof Element)) continue;
+      if (el.matches('input, textarea, select') || el.isContentEditable) return true;
+      const style = getComputedStyle(el);
+      if ((style.overflowY === 'auto' || style.overflowY === 'scroll') &&
+          (el.scrollHeight > el.clientHeight || style.overscrollBehaviorY !== 'auto')) return true;
+    }
+    return false;
+  }
+
+  function wheel(event) {
+    if (event.defaultPrevented || !event.cancelable || event.ctrlKey || event.metaKey ||
+        event.shiftKey || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY) ||
+        nativeScroll(event)) return stop();
+
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? root.clientHeight : 1;
+    const delta = event.deltaY * unit;
+    const max = Math.max(0, root.scrollHeight - root.clientHeight);
+    if (!frame || Math.abs(scrollY - applied) > 1) {
+      current = target = applied = scrollY;
+    }
+    // Drop any travel left over from the opposite direction immediately.
+    if ((target - current) * delta < 0) target = current;
+    target = Math.max(0, Math.min(max, target + delta));
+    if (target === current) return stop();
+    event.preventDefault();
+    // Shorter easing for fine trackpad input, which often has its own momentum.
+    damping = Math.abs(delta) < 45 ? 42 : 100;
+    if (!frame) frame = requestAnimationFrame(animate);
+  }
+
+  function updateMotion() {
+    stop();
+    if (reduced.matches) removeEventListener('wheel', wheel);
+    else addEventListener('wheel', wheel, {passive: false});
+  }
+  for (const type of ['pointerdown', 'touchstart', 'keydown', 'resize', 'pagehide', 'hashchange']) {
+    addEventListener(type, stop, {passive: true, capture: true});
+  }
+  reduced.addEventListener('change', updateMotion);
+  updateMotion();
 })();

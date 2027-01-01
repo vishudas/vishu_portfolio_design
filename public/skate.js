@@ -62,6 +62,8 @@
     const raw=settled?1:pending?0:clamp((h*.99-(rect.top+line.y))/(h*.43));
     for(const item of line.words){
      const p=ease(clamp((raw-item.stagger)/(1-item.stagger)));
+     if(p===item.progress)continue;
+     item.progress=p;
      item.word.style.setProperty('--case-x',`${(item.x*(1-p)).toFixed(2)}px`);
      item.word.style.setProperty('--case-y',`${(12*(1-p)).toFixed(2)}px`);
      item.word.style.setProperty('--case-alpha',`${(.13+.87*p).toFixed(3)}`);

@@ -47,9 +47,12 @@ function choose(index){
  if(index===1)reveal()
 }
 const stops=[0,.16,.46,.76,1]
+let previousPosition=-1
 function progress(){
  const length=Math.max(1,section.offsetHeight-pin.offsetHeight)
  const position=Math.max(0,Math.min(1,(55-section.getBoundingClientRect().top)/length))
+ if(position===previousPosition)return
+ previousPosition=position
  choose(position>=stops[3]?3:position>=stops[2]?2:position>=stops[1]?1:0)
  choices.forEach((el,i)=>{
   const fill=(position-stops[i])/(stops[i+1]-stops[i])
@@ -58,7 +61,7 @@ function progress(){
 }
 choices.forEach((button,i)=>button.onclick=()=>{
  const middle=(stops[i]+stops[i+1])/2
- window.scrollTo({top:scrollY+section.getBoundingClientRect().top-55+middle*(section.offsetHeight-pin.offsetHeight),behavior:'instant'})
+ window.scrollTo({top:scrollY+section.getBoundingClientRect().top-55+middle*(section.offsetHeight-pin.offsetHeight),behavior:reduced.matches?'instant':'smooth'})
  progress()
 })
 studio.onpointermove=e=>{

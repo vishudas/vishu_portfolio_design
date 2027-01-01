@@ -24,3 +24,9 @@ html.folio-entry-revealing #hero .stage h1>span:nth-child(4){--line:3}
 @keyframes folio-exit{0%,44%{transform:translateY(0)}100%{transform:translateY(-101%)}}
 @keyframes folio-hero-in{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){#folio-entry-loader{display:none!important}html.folio-loading{overflow:visible!important}html.folio-loading::before{display:none}html.folio-loading #hero .stage h1>span{opacity:1;transform:none;animation:none}}
+
+/* Hide only the page scrollbar. Panels and form controls retain their own. */
+:root{scrollbar-width:none}
+:root::-webkit-scrollbar{display:none;width:0;height:0}
+@media(prefers-reduced-motion:no-preference){:root{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto!important}}
