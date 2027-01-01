@@ -202,15 +202,11 @@ function mountBoard(){
  }
  function go(page){
   page=Math.min(199,Math.max(0,page));ensure(page+1)
-  viewport.scrollTo({left:page*viewport.clientWidth,behavior:reduced.matches?'instant':'smooth'})
+  viewport.scrollTo({left:page*viewport.clientWidth})
   load(page);controls()
  }
  prev.onclick=()=>go(current-1);next.onclick=()=>go(current+1)
  viewport.addEventListener('scroll',onScroll,{passive:true})
- viewport.addEventListener('wheel',e=>{
-  if(e.ctrlKey)return
-  if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();viewport.scrollLeft+=e.deltaY*(e.deltaMode===1?18:e.deltaMode===2?viewport.clientWidth:1)}
- },{passive:false})
  viewport.onkeydown=e=>{if(e.target!==viewport)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(current+(e.key==='ArrowRight'?1:-1))}}
  let pan=null
  viewport.addEventListener('pointerdown',e=>{

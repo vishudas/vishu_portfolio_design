@@ -61,7 +61,7 @@ function progress(){
 }
 choices.forEach((button,i)=>button.onclick=()=>{
  const middle=(stops[i]+stops[i+1])/2
- window.scrollTo({top:scrollY+section.getBoundingClientRect().top-55+middle*(section.offsetHeight-pin.offsetHeight),behavior:reduced.matches?'instant':'smooth'})
+ window.scrollTo({top:scrollY+section.getBoundingClientRect().top-55+middle*(section.offsetHeight-pin.offsetHeight)})
  progress()
 })
 studio.onpointermove=e=>{

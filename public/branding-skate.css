@@ -21,7 +21,6 @@
 .concept-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(7px,1vw,18px)}.concept-gallery .full{grid-column:1/-1}.concept-gallery .visual{aspect-ratio:16/10}.concept-gallery .motion{aspect-ratio:auto}.concept-gallery .motion video{height:auto;width:100%;aspect-ratio:16/9;object-fit:contain}
 @media(max-width:800px){.story{grid-template-columns:1fr;gap:20px}.story-meta h2{white-space:normal;font-size:clamp(35px,7vw,59px)}.story-text{font-size:19px}}
 @media(max-width:480px){.concept-gallery{grid-template-columns:1fr}.concept-gallery .full{grid-column:auto}}
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
 /* Branding labels must remain visible and never inherit animated word styling. */
 .story-meta > h2[data-static-heading]{display:block;opacity:1;visibility:visible;color:var(--ink);transform:none;font-weight:400;line-height:1.08;letter-spacing:-.055em}

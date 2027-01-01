@@ -4,11 +4,6 @@
   icon.href = '/favicon.ico?v=1';
   document.head.appendChild(icon);
 
-  // Branding pages already include this script. Run it even when the intro is skipped.
-  if (!document.querySelector('script[src="/branding-smooth-scroll.js"]')) {
-    import('/branding-smooth-scroll.js');
-  }
-
   const root = document.documentElement;
   if (!root.classList.contains('folio-loading')) return;
   const overlay = document.createElement('div');

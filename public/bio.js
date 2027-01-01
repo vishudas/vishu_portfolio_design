@@ -111,7 +111,7 @@ document.querySelectorAll('.leave').forEach(b=>b.onclick=()=>{
  exited=true
  gate.inert=true
  q('#end').focus({preventScroll:true})
- q('#end').scrollIntoView({behavior:reduced.matches?'instant':'smooth'})
+ q('#end').scrollIntoView()
 })
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&inside){mode(false);q('#enterWorld').focus({preventScroll:true})}})
 window.addEventListener('scroll',()=>{
