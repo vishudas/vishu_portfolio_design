@@ -3,39 +3,31 @@
   'use strict';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const root = document.documentElement;
-  const wheelScale = 0.75;
-  const glideMs = 1550;
-  const glides = [];
-  let frame = 0, target = 0, applied = 0;
-  let previousInput = -Infinity, lastFrame = null;
+  const wheelScale = 0.85;
+  const wheelCoastMs = 228;
+  let frame = 0, lastTime = 0, current = 0, target = 0, applied = 0;
+  let lead = 0, fineInput = false;
 
   function stop() {
     if (frame) cancelAnimationFrame(frame);
     frame = 0;
-    glides.length = 0;
-    previousInput = -Infinity;
-    lastFrame = null;
+    lastTime = 0;
   }
 
   function animate(now) {
-    // Leave browser navigation, focus changes and anchors in control.
+    // A link, browser navigation or another control may have moved the page.
     if (Math.abs(scrollY - applied) > 1) return stop();
-
-    // Each notch follows its own curve. Overlapping notches add smoothly
-    // without restarting the motion or extending the older ones.
-    let remaining = 0, active = 0;
-    for (const glide of glides) {
-      if (glide.start === null) glide.start = lastFrame ?? now - 1000 / 60;
-      const t = (now - glide.start) / glide.duration;
-      if (t >= 1) continue;
-      remaining += glide.distance * (1 - t) ** 4 * (1 + 2.5 * t);
-      glides[active++] = glide;
-    }
-    lastFrame = now;
-    glides.length = active;
-    const done = Math.abs(remaining) < 0.5;
-    applied = done ? target : target - remaining;
-    window.scrollTo({top: applied, behavior: 'instant'});
+    const dt = lastTime ? Math.min(50, now - lastTime) : 1000 / 60;
+    lastTime = now;
+    // Soften each wheel notch first, then let the page coast to the same
+    // destination. Both stages converge without bouncing past the target.
+    lead += (target - lead) * (1 - Math.exp(-dt / (fineInput ? 16 : 34)));
+    current += (lead - current) * (1 - Math.exp(-dt / (fineInput ? 52 : wheelCoastMs)));
+    const done = Math.abs(target - current) < 0.6;
+    if (done) current = target;
+    // Keep subpixel precision between frames, without starting a second CSS animation.
+    applied = current;
+    window.scrollTo({top: current, behavior: 'instant'});
     if (done) stop();
     else frame = requestAnimationFrame(animate);
   }
@@ -62,30 +54,16 @@
     const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? root.clientHeight : 1;
     const delta = event.deltaY * unit;
     const max = Math.max(0, root.scrollHeight - root.clientHeight);
-    // Start a reversal at the position actually visible to the user.
-    if (frame && (Math.abs(scrollY - applied) > 1 || (target - applied) * delta < 0)) stop();
-    if (!frame) target = applied = scrollY;
-
-    // A single small wheel notch still gets the full glide. Only a stream
-    // of fine, closely spaced pixel deltas needs a shorter trackpad response.
-    const fine = event.deltaMode === 0 && Math.abs(delta) < 12 &&
-      event.timeStamp - previousInput < 32;
-    previousInput = event.timeStamp;
-    const travel = fine || event.deltaMode === 2 ? delta : delta * wheelScale;
-    const next = Math.max(0, Math.min(max, target + travel));
-    if (next === target) {
-      if (frame) event.preventDefault();
-      return;
+    // On reversal, discard the previous glide and start at the visible position.
+    if (!frame || Math.abs(scrollY - applied) > 1 || (target - current) * delta < 0) {
+      current = lead = target = applied = scrollY;
+      fineInput = event.deltaMode === 0 && Math.abs(delta) < 40;
     }
+    // Reduce wheel travel while keeping fine trackpad and whole-page distances intact.
+    const travel = fineInput || event.deltaMode === 2 ? delta : delta * wheelScale;
+    target = Math.max(0, Math.min(max, target + travel));
+    if (target === current) return stop();
     event.preventDefault();
-    const duration = fine ? 180 : glideMs;
-    const last = glides[glides.length - 1];
-    if (last && last.start === null && last.duration === duration) {
-      last.distance += next - target;
-    } else {
-      glides.push({distance: next - target, duration, start: null});
-    }
-    target = next;
     if (!frame) frame = requestAnimationFrame(animate);
   }
 
